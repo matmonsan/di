@@ -59,8 +59,6 @@ Se valorará que la página se vea como en la imagen, la división en componente
 
 {% endraw %}
 
-{% comment %} GUIA DE CORRECCION OCULTA. Para publicarla, borra esta linea, la siguiente y la ultima linea del archivo. {% endcomment %}
-{% comment %}
 {% raw %}
 
 ---
@@ -582,4 +580,3 @@ Abre el proyecto con `npm install` y `npm run dev` y revisa cada criterio así:
 | 12 | Aspecto y entrega | Comparar con la imagen. Nombre `examen-ud4` y sin `node_modules`. | Entregar con `node_modules`. Proyecto con otro nombre o que no arranca. |
 
 {% endraw %}
-{% endcomment %}
