@@ -12,7 +12,7 @@ description: "<strong>Módulo:</strong> Desarrollo de Interfaces <br> <strong>Pr
 
 ## Objetivo
 
-Construir la interfaz completa de la aplicación con componentes de React: diseño de los datos, repositorio con una rama por persona, proyecto Vite, componentes con props, listas, condicionales, estilos con módulos CSS y eventos.
+Construir la interfaz completa de la aplicación con componentes de React: diseño de los datos, repositorio con una rama por funcionalidad, proyecto Vite, componentes con props, listas, condicionales, estilos con módulos CSS y eventos.
 
 En esta versión no hay estado, ni rutas, ni servidor. Los datos están en archivos JavaScript dentro del proyecto y la aplicación es una sola página con varias secciones. El estado, la navegación entre páginas y la API llegan en la [Versión 2](version_2.md).
 
@@ -29,7 +29,7 @@ Material de referencia: [UD4. Programación de componentes en React](../../ud4.m
 
 ### 1. Temática y datos
 
-Elegid la temática y el nombre de la aplicación. Documentadlos en el `README.md` junto con los nombres de la pareja y la rama de cada uno.
+Elegid la temática y el nombre de la aplicación. Documentadlos en el `README.md` junto con el nombre del autor.
 
 Cread los datos en `frontend/src/data/`, un archivo por colección, exportados como arrays. Adaptad los nombres a vuestra temática (por ejemplo, `elementos` → `libros`, `categorias` → `generos`):
 
@@ -48,15 +48,15 @@ Cread los datos en `frontend/src/data/`, un archivo por colección, exportados c
 
 Seguid este flujo de trabajo:
 
-1. Una persona crea el repositorio e invita a su compañero y al profesor.
-2. Cread la rama `develop` y una rama para cada persona.
-3. Cada parte se integra en `develop` mediante un *pull request* que revisa y aprueba el compañero.
+1. Cread el repositorio e invitad al profesor.
+2. Cread la rama `develop` y una rama para cada funcionalidad (por ejemplo, `feature/catalogo`).
+3. Cada funcionalidad se integra en `develop` mediante un *pull request* con una descripción de los cambios, que revisáis antes de aceptarlo.
 4. Para traer a vuestra rama los cambios de `develop`, usad `merge` o `rebase` y justificad la elección.
 5. Al terminar, se integra `develop` en `main` y se crea la etiqueta `v1`.
 
 Investigad y aplicad también:
 
-- La protección de ramas: nadie puede subir directamente a `main` ni a `develop`, y cada *pull request* necesita una aprobación.
+- La protección de ramas: no se puede subir directamente a `main` ni a `develop`; todo cambio entra mediante *pull request*.
 - La resolución de un conflicto provocado a propósito.
 - Un `.gitignore` adecuado: `node_modules/` no se sube nunca.
 - Una convención para los mensajes de *commit* (por ejemplo, *Conventional Commits*).
@@ -90,7 +90,7 @@ La aplicación es una sola página con estas secciones, cada una en su component
 - **Catálogo** (apartado 5).
 - **Ficha de detalle** (apartado 6).
 - **Formulario** (apartado 8).
-- **Pie de página** con el nombre de la pareja y el año.
+- **Pie de página** con el nombre del autor y el año.
 
 Cread un componente `Seccion` (o similar) que reciba un título y el contenido mediante `children`, y usadlo para que todas las secciones tengan la misma estructura.
 
@@ -142,7 +142,7 @@ Material de referencia: apartado 7 de la [UD4](../../ud4.md).
 
 ## Requisitos
 
-- Repositorio con la estructura del enunciado, ramas protegidas, una rama por persona, *pull requests* revisados y un conflicto resuelto.
+- Repositorio con la estructura del enunciado, ramas protegidas, una rama por funcionalidad, *pull requests* y un conflicto resuelto.
 - Proyecto Vite organizado, con un componente por archivo y un módulo CSS por componente.
 - Todos los datos se muestran desde los arrays de `src/data/`: no hay ningún contenido de los datos escrito en el JSX.
 - Listas con `key`, condicionales y datos derivados calculados.
@@ -151,21 +151,12 @@ Material de referencia: apartado 7 de la [UD4](../../ud4.md).
 - Ningún error ni aviso en la consola del navegador.
 - Etiqueta `v1` en `main`.
 
-## Reparto en la pareja
-
-| Persona A | Persona B |
-|---|---|
-| Repositorio, ramas, protección y proyecto base | Datos de la aplicación y funciones auxiliares (`utils/`) |
-| Cabecera, menú, `Seccion` y pie | Portada con destacados y ficha de detalle |
-| Catálogo agrupado por categorías y resumen | Tarjeta, estrellas y condicionales |
-| Variables CSS y maquetación general | Formulario y eventos |
-
 ## Criterios de finalización
 
 - El proyecto arranca siguiendo el `README.md` con `npm install` y `npm run dev`.
 - Si se añade un elemento o una categoría a los datos, aparece en la página sin tocar ningún componente, y todos los totales y la media se actualizan solos.
 - Si se cambia un elemento a no disponible o destacado en los datos, la página lo refleja.
-- El historial de Git muestra el trabajo de las dos personas.
+- El historial de Git muestra un desarrollo progresivo, con una rama y un *pull request* por funcionalidad.
 
 ## Entrega
 
@@ -174,7 +165,7 @@ Además de lo indicado en el [contenido de cada entrega](../enunciado_proyecto.m
 - La temática y la estructura de los datos.
 - El árbol de componentes: qué componente contiene a cuál y qué props recibe cada uno.
 - Capturas de la página completa y de los casos especiales: elemento no disponible, destacado, dato opcional que falta y categoría sin elementos.
-- La investigación de Git: flujo de ramas, reglas de protección, un *pull request* revisado y el conflicto resuelto.
+- La investigación de Git: flujo de ramas, reglas de protección, un *pull request* y el conflicto resuelto.
 
 ---
 

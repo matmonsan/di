@@ -160,24 +160,13 @@ Incluid las URL de la aplicación y de la API en el `README.md`.
 - Ningún secreto en el repositorio.
 - Etiqueta `v2` en `main`.
 
-## Reparto en la pareja
-
-| Persona A | Persona B |
-|---|---|
-| Personas, escenarios y mapa de navegación | Wireframes y guía de estilo |
-| API: recursos, validación y archivo `.http` | Capa de servicios, *hook* de datos y estados de interfaz |
-| Rutas, *layout*, rutas privadas y 404 | Contextos, `useReducer` y `localStorage` |
-| Formularios y validación | Tema de Material UI y diseño adaptable |
-| Accesibilidad: teclado, ARIA, Lighthouse y WAVE | Prueba con usuarios y mejoras |
-| Pruebas automatizadas | Despliegue |
-
 ## Criterios de finalización
 
 - El frontend y la API arrancan siguiendo el `README.md`, y la versión desplegada funciona.
 - Recorrido completo que se debe poder demostrar: entrar en la aplicación → buscar y filtrar en el catálogo → abrir la ficha de un elemento → iniciar sesión al acceder a una página privada → crear un elemento con un error de validación y corregirlo → editarlo → eliminarlo con confirmación → cambiar a modo oscuro → recargar la página y comprobar que se conserva lo que debe.
 - Toda la aplicación se puede usar solo con el teclado y se ve bien en móvil y en escritorio.
 - Si la API está parada, la aplicación muestra un mensaje de error comprensible y no se queda en blanco.
-- El historial de Git muestra el trabajo de las dos personas.
+- El historial de Git muestra un desarrollo progresivo, con una rama y un *pull request* por funcionalidad.
 
 ## Entrega
 
@@ -190,7 +179,7 @@ Además de lo indicado en el [contenido de cada entrega](../enunciado_proyecto.m
 - **Usabilidad:** tareas de la prueba con usuarios, resultados y cambios realizados.
 - **Investigaciones:** pruebas automatizadas (configuración, qué comprueba cada prueba y captura de la ejecución) y despliegue (servicios elegidos, pasos seguidos, configuración de variables de entorno y URL).
 
-**Vídeo demostrativo** de entre 4 y 6 minutos en el que aparezcan los dos integrantes. Tiene que mostrar la aplicación en escritorio y en móvil, una navegación solo con el teclado y una breve explicación de la arquitectura. Se entrega mediante un enlace (Drive, YouTube oculto o similar).
+**Vídeo demostrativo** de entre 4 y 6 minutos en el que aparezca el autor explicando la aplicación. Tiene que mostrar la aplicación en escritorio y en móvil, una navegación solo con el teclado y una breve explicación de la arquitectura. Se entrega mediante un enlace (Drive, YouTube oculto o similar).
 
 Antes de entregar, clonad el repositorio en una carpeta nueva, seguid las instrucciones del `README.md` y comprobad que todo funciona.
 

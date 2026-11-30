@@ -42,7 +42,6 @@ description: "<strong>Módulo:</strong> Desarrollo de Interfaces <br> <strong>Pr
     - [Práctica 8](#89-práctica-8-auditoría-de-accesibilidad)
 9. [Integración con servicios backend mediante API REST](#9-integración-con-servicios-backend-mediante-api-rest)
     - [Práctica guiada](#98-práctica-guiada-gestor-de-tareas-conectado-a-una-api)
-10. [Proyecto final: aplicación React completa](#10-proyecto-final-aplicación-react-completa)
 
 ---
 
@@ -4131,87 +4130,6 @@ Conecta el proyecto **TaskFlow de la práctica 4** (o una versión simplificada)
 2. Desactiva temporalmente la validación del cliente y envía datos no válidos: deben aparecer los errores del servidor.
 3. Elimina una tarea desde el archivo `.http` y después intenta editarla desde la interfaz: debe gestionarse el `404`.
 4. Simula una red lenta en la pestaña *Network* (*Slow 4G*) y comprueba los indicadores de carga.
-
----
-
-# 10. Proyecto final: aplicación React completa
-
-El proyecto se realizará **en parejas** y permitirá aplicar todos los contenidos de la unidad. Consiste en diseñar y desarrollar una **aplicación web React completa, navegable, adaptable y accesible, conectada a una API REST propia**.
-
-## 10.1 Temática
-
-Cada pareja elegirá una temática y la comunicará al profesor antes de empezar. Algunas propuestas:
-
-- **Biblioteca del instituto:** catálogo de libros, préstamos y reservas.
-- **Reserva de aulas y recursos:** calendario de disponibilidad y reservas por franja horaria.
-- **Gestor de incidencias TIC** del centro: alta, asignación y seguimiento de incidencias.
-- **Recetario colaborativo:** recetas, ingredientes, favoritos y lista de la compra.
-- **Gestor de torneos** de videojuegos o deportes del recreo: equipos, partidos y clasificación.
-- **Mercadillo de libros de texto de segunda mano.**
-
-Se admiten propuestas propias de complejidad equivalente.
-
-## 10.2 Fase 1: diseño (UX/UI)
-
-Antes de programar, la pareja elaborará:
-
-1. Una breve **investigación de usuarios**: dos *personas* y tres escenarios de uso.
-2. El **mapa de navegación** con todas las rutas.
-3. **Wireframes** de las vistas principales en móvil y escritorio (Figma, Penpot, Excalidraw o papel escaneado).
-4. La **guía de estilo**: paleta (con las ratios de contraste comprobadas), tipografía, espaciados y componentes principales, que se trasladará al tema de Material UI.
-
-## 10.3 Fase 2: requisitos técnicos
-
-**Arquitectura y estado**
-
-- Proyecto Vite con estructura organizada (`pages/`, `components/`, `context/`, `hooks/`, `services/`, `theme.js`).
-- **Context API** para al menos dos estados globales (por ejemplo, autenticación y tema, o carrito/favoritos), con el patrón Provider + hook personalizado. Uso de `useReducer` en al menos uno de ellos.
-- Estado local con `useState` cuando corresponda; datos derivados calculados.
-
-**Enrutamiento**
-
-- Al menos **6 rutas**, incluyendo: rutas con parámetros (`/recurso/:id`), **rutas anidadas** con un layout y `Outlet`, **rutas privadas** con redirección al login y vuelta a la página solicitada, y página 404.
-- Filtros, búsqueda o paginación en la URL con `useSearchParams`.
-- Título propio en cada vista y gestión del foco al navegar.
-
-**Interfaz**
-
-- **Material UI** con un tema personalizado, modo claro y oscuro, y uso de al menos 12 componentes distintos (incluidos `AppBar`, `Drawer` o menú móvil, `Card`, `TextField`, `Dialog`, `Snackbar`/`Alert` y `Skeleton` o `CircularProgress`).
-- **Diseño *responsive*** (*mobile first*) probado en 320, 600, 900 y 1440 px.
-- Todos los estados de interfaz diseñados: cargando, vacío, error y contenido.
-
-**API REST**
-
-- **API propia** en Node.js/Express generada con ayuda de IA y **validada** según el apartado 9.4, con al menos dos recursos relacionados (por ejemplo, libros y préstamos) y CRUD completo de uno de ellos.
-- Capa de servicios con gestión centralizada de errores; URL de la API en variables de entorno.
-- Formularios controlados con validación en el cliente **y** en el servidor, mostrando los errores del servidor junto a los campos.
-
-**Accesibilidad y usabilidad**
-
-- HTML semántico, *skip link*, foco visible y navegación completa por teclado.
-- Uso justificado de ARIA (documentado).
-- **Lighthouse ≥ 90 en accesibilidad** en todas las vistas y **ningún error en WAVE**.
-- `eslint-plugin-jsx-a11y` configurado y sin avisos.
-- Prueba con al menos 3 usuarios externos al proyecto, con tareas definidas, y mejoras derivadas de ella.
-
-## 10.4 Organización y sesiones
-
-El proyecto se desarrollará durante las sesiones que indique el profesor. Se recomienda trabajar con **ramas de Git** e integrar mediante *pull requests* revisados por el compañero. Ambos miembros de la pareja deben participar en todas las capas (diseño, interfaz y API) y deben poder explicar cualquier parte del código: el profesor podrá solicitar una **defensa** individual o conjunta, que puede incluir una pequeña modificación en directo.
-
-## 10.5 Entrega
-
-1. **Repositorio** con el frontend y la API (carpetas `frontend/` y `api/`), con un historial de commits que muestre la participación de ambos miembros.
-2. **`README.md`** con instrucciones de instalación y ejecución de ambas partes.
-3. **Documento PDF**, siguiendo la plantilla de trabajos disponible, que incluya:
-   - Fase de diseño: personas, escenarios, mapa de navegación, wireframes y guía de estilo.
-   - Arquitectura: árbol de componentes, contextos y rutas.
-   - API: *prompts* utilizados, tabla de validación (pruebas, resultados, errores encontrados y corrección) y lista de comprobación.
-   - Accesibilidad: puntuaciones de Lighthouse y resultados de WAVE (capturas), justificación de los atributos ARIA y resultados de la prueba de teclado.
-   - Usabilidad: resultados de la prueba con usuarios y cambios realizados.
-   - Fuentes bibliográficas consultadas y declaración del uso de herramientas de IA.
-4. **Vídeo demostrativo** de entre 4 y 6 minutos en el que aparezcan ambos miembros, que muestre la aplicación en escritorio y en móvil, una navegación solo con teclado y una explicación breve de la arquitectura. Se entregará mediante un enlace (Drive, YouTube oculto o similar).
-
-Antes de entregar, clonad el repositorio en una carpeta nueva, seguid las instrucciones del `README.md` y comprobad que todo funciona.
 
 ---
 

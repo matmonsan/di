@@ -3,7 +3,7 @@ title: Desarrollo de Interfaces
 description: "<strong>Profesor:</strong> Matías Montávez Sánchez"
 ---
 
-## PROYECTO EN PAREJAS
+## PROYECTO INDIVIDUAL
 > [**Enunciado del proyecto: aplicación React para el instituto (UD4 y UD5)**](proyecto/enunciado_proyecto.md)
 
 ---
