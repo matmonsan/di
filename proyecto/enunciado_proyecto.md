@@ -26,7 +26,7 @@ El proyecto es evolutivo: la versión 2 se construye sobre la versión 1, no des
 4. Un diseño adaptable y accesible construido con Material UI.
 5. Una API REST propia en Node.js con Express, generada con ayuda de IA y validada, de la que la aplicación lee y guarda los datos.
 
-La mayoría de los contenidos se trabajan en clase en las unidades [UD4](../ud4.md) y [UD5](../ud5.md). Las partes que no se explican en clase aparecen marcadas como Investigación: son obligatorias y en la memoria tendréis que contar qué habéis aprendido, cómo lo habéis aplicado y qué fuentes habéis consultado.
+La mayoría de los contenidos se trabajan en clase en las unidades [UD4](../ud4.md) y [UD5](../ud5.md). Las partes que no se explican en clase aparecen marcadas como <span class="investigacion">Investigación</span>: son obligatorias y en la memoria tendréis que contar qué habéis aprendido, cómo lo habéis aplicado y qué fuentes habéis consultado.
 
 > **Importante:** las funcionalidades se incorporan de forma gradual. En cada versión solo se pide lo que corresponde a ese momento.
 
@@ -36,7 +36,7 @@ La mayoría de los contenidos se trabajan en clase en las unidades [UD4](../ud4.
 
 El proyecto es individual: cada alumno tiene su propio repositorio y es responsable de todo el código.
 
-Cada funcionalidad se desarrollará en su propia rama de Git y se integrará mediante *pull requests*. Cómo organizar las ramas, proteger la rama principal, revisar el código y resolver conflictos es una Investigación de la [Versión 1](versiones/version_1.md).
+Cada funcionalidad se desarrollará en su propia rama de Git y se integrará mediante *pull requests*. Cómo organizar las ramas, proteger la rama principal, revisar el código y resolver conflictos es una <span class="investigacion">Investigación</span> de la [Versión 1](versiones/version_1.md).
 
 - El historial de *commits* y *pull requests* tiene que reflejar un desarrollo progresivo durante toda la versión.
 - En cada entrega, el alumno tiene que poder explicar cualquier parte del proyecto.
@@ -68,6 +68,7 @@ Cada alumno elige los nombres y las características de sus datos según su tem�
 | Versión | Investigación |
 |---|---|
 | [Versión 1](versiones/version_1.md) | Git con ramas: una rama por funcionalidad, *pull requests*, revisión de código, protección de ramas y etiquetas |
+| [Versión 1](versiones/version_1.md) | Catálogo y documentación de componentes con Storybook |
 | [Versión 2](versiones/version_2.md) | Pruebas automatizadas de componentes con Vitest y React Testing Library |
 | [Versión 2](versiones/version_2.md) | Despliegue de la aplicación y de la API |
 
@@ -77,9 +78,9 @@ Cada alumno elige los nombres y las características de sus datos según su tem�
 
 Cada versión añade una parte al proyecto. No se trata de hacer dos aplicaciones distintas. Cada página de versión incluye una planificación orientativa por semanas.
 
-- [**Versión 1 (Componentes en React)**](versiones/version_1.md): diseño de los datos, repositorio con una rama por funcionalidad, proyecto Vite, componentes y props, listas y condicionales, estilos con módulos CSS y eventos. Investigación. → FECHA DE ENTREGA: 24/01/2027
-- [**Versión 2 (Aplicación completa)**](versiones/version_2.md): diseño UX/UI, API propia, *hooks*, formularios, React Router, Context API, Material UI, diseño adaptable, accesibilidad y usabilidad. Investigaciones. → FECHA DE ENTREGA: 28/02/2027
-- [**Defensa final del proyecto**](#defensa-final-del-proyecto): presentación de la aplicación y preguntas sobre el código, después de la versión 2. → FECHA: semana del 1 al 5 de marzo, antes de empezar la formación en empresa. El día de cada alumno se publicará en Moodle
+- [**Versión 1 (Componentes en React)**](versiones/version_1.md): diseño de los datos, repositorio con una rama por funcionalidad, proyecto Vite, componentes y props, listas y condicionales, estilos con módulos CSS y eventos. <span class="investigacion">Investigaciones</span> <span class="delivery-date">→ <strong>FECHA DE ENTREGA:</strong> 24/01/2027</span>
+- [**Versión 2 (Aplicación completa)**](versiones/version_2.md): diseño UX/UI, API propia, *hooks*, formularios, React Router, Context API, Material UI, diseño adaptable, accesibilidad y usabilidad. <span class="investigacion">Investigaciones</span> <span class="delivery-date">→ <strong>FECHA DE ENTREGA:</strong> 28/02/2027</span>
+- [**Defensa final del proyecto**](#defensa-final-del-proyecto): presentación de la aplicación y preguntas sobre el código, después de la versión 2. <span class="delivery-date">→ <strong>FECHA:</strong> semana del 1 al 5 de marzo, antes de empezar la formación en empresa. El día de cada alumno se publicará en Moodle</span>
 
 ---
 
@@ -109,8 +110,23 @@ Cada versión se entrega en Moodle e incluye:
    - Los cambios realizados, capturas de las pruebas y las evidencias que pida el apartado Entrega de la versión.
    - Para cada investigación, un apartado propio: qué habéis elegido y por qué, cómo funciona, cómo lo habéis aplicado, qué problemas habéis encontrado y qué fuentes habéis consultado.
    - Una tabla con las funcionalidades desarrolladas y los enlaces a sus *pull requests*.
-   - La declaración del uso de herramientas de IA: qué herramienta, para qué y qué habéis revisado o cambiado del resultado.
+   - La declaración del uso de herramientas de IA en el código: qué herramienta, para qué y qué habéis revisado o cambiado del resultado.
 3. En la versión 2, el vídeo demostrativo descrito en su apartado Entrega.
+
+### La memoria en PDF
+
+La memoria es una parte fundamental de cada entrega, no un añadido: es donde se demuestra que se entiende lo que se ha hecho y por qué. En ella se valora especialmente el trabajo de investigación, que solo cuenta como realizado si está documentado.
+
+> **La memoria no se puede hacer con IA.** Tiene que estar redactada por el propio alumno, con sus palabras, sus capturas y sus explicaciones. Se puede usar IA como apoyo en el código, declarándolo, pero no para escribir ni para reformular el texto de la memoria.
+>
+> Si se detecta que la memoria, o una parte de ella, está generada con IA, esa versión se calificará con un 0,0. En caso de duda, el profesor podrá pedir que se explique en persona cualquier apartado de la memoria.
+
+Una buena memoria:
+
+- Explica las decisiones tomadas y sus motivos, no solo lo que se ha hecho.
+- Incluye capturas propias del proyecto y fragmentos del código comentados.
+- Cuenta los problemas encontrados y cómo se han resuelto.
+- Cita las fuentes consultadas (documentación oficial, artículos, vídeos...) con su enlace.
 
 Después de cada entrega, el profesor podrá hacer, si lo considera necesario, una defensa individual, en la que puede pedir que se explique o modifique cualquier parte del código.
 
@@ -134,20 +150,21 @@ La aplicación se mostrará funcionando desde la etiqueta `v2`.
 
 | Versión | Contenidos que se evalúan |
 |---|---|
-| Versión 1 | Proyecto con Vite, JSX, componentes y props, `children` y composición, validación de props, listas con `key`, renderizado condicional, datos derivados, módulos CSS y variables CSS, y eventos. Investigación: Git con ramas. |
+| Versión 1 | Proyecto con Vite, JSX, componentes y props, `children` y composición, validación de props, listas con `key`, renderizado condicional, datos derivados, módulos CSS y variables CSS, y eventos. Investigaciones: Git con ramas y Storybook. |
 | Versión 2 | Diseño UX/UI, `useState`, `useEffect` y *hooks* personalizados, formularios controlados y validación, Context API y `useReducer`, React Router, Material UI, diseño adaptable, accesibilidad y usabilidad, y API REST validada y consumida desde React. Investigaciones: pruebas automatizadas y despliegue. |
 
 ### Normas
 
 1. **Control de versiones con Git.** Es obligatorio y la entrega se hará mediante un repositorio remoto (GitHub, GitLab...) al que el profesor tenga acceso. Cada funcionalidad se desarrollará en su propia rama. Se valorará el desarrollo incremental a través del historial de *commits*, *pull requests* y etiquetas. No se aceptarán proyectos con uno o muy pocos *commits* subidos al final.
 2. **Autoría del código.** Si el alumno no sabe explicar el código cuando se le pregunta, la nota de esa versión podrá reducirse, hasta un 0,0.
-3. **Documentación en PDF.** Cada versión incluye su memoria. Una investigación que no esté documentada se considerará no realizada.
-4. **Defensas.** La defensa final es obligatoria. Las defensas de cada entrega quedan a criterio del profesor.
+3. **Documentación en PDF.** Cada versión incluye su memoria, que es obligatoria y forma parte de la nota. Una entrega sin memoria no se evaluará y una investigación que no esté documentada se considerará no realizada.
+4. **Memoria sin IA.** La memoria debe estar redactada por el alumno. Una memoria generada total o parcialmente con IA supondrá un 0,0 en esa versión.
+5. **Defensas.** La defensa final es obligatoria. Las defensas de cada entrega quedan a criterio del profesor.
 
    > Si el código entregado no coincide con lo que se muestra en una defensa, esa versión se calificará automáticamente con un 0,0.
 
-5. **Nada de secretos en el repositorio.** No se suben claves ni contraseñas. Si hacen falta variables de entorno, se incluye un archivo de ejemplo (`.env.example`) y se explica la configuración en el `README.md`.
-6. **El proyecto tiene que arrancar.** Siguiendo el `README.md`, el profesor tiene que poder arrancar el proyecto en su equipo. Si no arranca, la versión se calificará solo con lo que se pueda comprobar en la memoria y, en su caso, en la defensa.
-7. **Plazos.** No se admiten entregas fuera de plazo.
+6. **Nada de secretos en el repositorio.** No se suben claves ni contraseñas. Si hacen falta variables de entorno, se incluye un archivo de ejemplo (`.env.example`) y se explica la configuración en el `README.md`.
+7. **El proyecto tiene que arrancar.** Siguiendo el `README.md`, el profesor tiene que poder arrancar el proyecto en su equipo. Si no arranca, la versión se calificará solo con lo que se pueda comprobar en la memoria y, en su caso, en la defensa.
+8. **Plazos.** No se admiten entregas fuera de plazo.
 
 {% endraw %}

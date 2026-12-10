@@ -117,8 +117,10 @@ Material de referencia: apartados 6 y 7 de la [UD5](../../ud5.md).
 Material de referencia: apartados 8.1 a 8.9 de la [UD5](../../ud5.md).
 
 ### 9. Investigación: pruebas automatizadas
+{: .investigacion}
 
 > Este apartado no se explica en clase. Tendréis que investigarlo y documentarlo en la memoria.
+{: .investigacion}
 
 Configurad Vitest y React Testing Library en el frontend y escribid al menos 6 pruebas:
 
@@ -132,8 +134,10 @@ Configurad Vitest y React Testing Library en el frontend y escribid al menos 6 p
 Las pruebas se ejecutan con `npm test` y todas tienen que pasar en la entrega.
 
 ### 10. Investigación: despliegue
+{: .investigacion}
 
 > Este apartado no se explica en clase. Tendréis que investigarlo y documentarlo en la memoria.
+{: .investigacion}
 
 Desplegad la aplicación para que se pueda usar desde Internet:
 

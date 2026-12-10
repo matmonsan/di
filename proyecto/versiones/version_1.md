@@ -12,7 +12,7 @@ description: "<strong>Módulo:</strong> Desarrollo de Interfaces <br> <strong>Pr
 
 ## Objetivo
 
-Construir la interfaz completa de la aplicación con componentes de React: diseño de los datos, repositorio con una rama por funcionalidad, proyecto Vite, componentes con props, listas, condicionales, estilos con módulos CSS y eventos.
+Construir la interfaz completa de la aplicación con componentes de React: diseño de los datos, repositorio con una rama por funcionalidad, proyecto Vite, componentes con props, catálogo de componentes con Storybook, listas, condicionales, estilos con módulos CSS y eventos.
 
 En esta versión no hay estado, ni rutas, ni servidor. Los datos están en archivos JavaScript dentro del proyecto y la aplicación es una sola página con varias secciones. El estado, la navegación entre páginas y la API llegan en la [Versión 2](version_2.md).
 
@@ -23,7 +23,7 @@ Material de referencia: [UD4. Programación de componentes en React](../../ud4.m
 | Semana | Trabajo |
 |---|---|
 | 11/01 - 17/01 | Apartados 1 a 4: temática y datos, repositorio y ramas, proyecto base y estructura de la página |
-| 18/01 - 24/01 | Apartados 5 a 8: catálogo, ficha de detalle, estilos y eventos, y revisión final |
+| 18/01 - 24/01 | Apartados 5 a 9: catálogo, ficha de detalle, estilos, eventos, catálogo de componentes con Storybook y revisión final |
 
 ## Enunciado
 
@@ -43,8 +43,10 @@ Cread los datos en `frontend/src/data/`, un archivo por colección, exportados c
 - Cada elemento guarda el `id` de su categoría, no su nombre. El nombre se busca en `categorias` cuando hace falta mostrarlo.
 
 ### 2. Investigación: repositorio y trabajo con ramas
+{: .investigacion}
 
 > Este apartado no se explica en clase. Tendréis que investigarlo y documentarlo en la memoria.
+{: .investigacion}
 
 Seguid este flujo de trabajo:
 
@@ -140,6 +142,24 @@ Material de referencia: apartado 6 de la [UD4](../../ud4.md).
 
 Material de referencia: apartado 7 de la [UD4](../../ud4.md).
 
+### 9. Investigación: catálogo de componentes con Storybook
+{: .investigacion}
+
+> Este apartado no se explica en clase. Tendréis que investigarlo y documentarlo en la memoria.
+{: .investigacion}
+
+Storybook permite ver, probar y documentar cada componente por separado, fuera de la aplicación, con distintos valores en sus props. Investigad y aplicad:
+
+1. **Instalación y arranque.** Añadid Storybook al proyecto de `frontend/` y el script `npm run storybook`. Explicad qué archivos crea y para qué sirve cada uno.
+2. ***Stories* de los componentes principales.** Al menos `Tarjeta`, `Seccion`, las estrellas de la valoración y otros dos componentes a vuestra elección, cada uno con su archivo `NombreComponente.stories.jsx` junto al componente.
+3. **Variantes.** Cada componente tendrá una *story* por cada caso que pueda darse con los datos. En `Tarjeta`, como mínimo: normal, no disponible, destacado y con un dato opcional que falta. En las estrellas, las valoraciones de 1 a 5.
+4. ***Args* y *controls*.** Las props se definen con `args`, de forma que desde el panel de Storybook se puedan cambiar los valores y ver el resultado al momento. Las acciones de los botones (`onClick`...) se registran en el panel *Actions*.
+5. **Documentación automática.** Activad la página *Docs* de cada componente, que se genera a partir de las props validadas con PropTypes, y añadid una breve descripción de qué hace el componente y cuándo se usa.
+6. **Accesibilidad.** Instalad el complemento de accesibilidad (`@storybook/addon-a11y`), revisad los avisos que muestra en cada componente y corregid al menos dos.
+7. **Tema de la aplicación.** Las *stories* deben verse con las mismas variables CSS de `index.css` que la aplicación: investigad cómo cargar los estilos globales en Storybook.
+
+En la memoria explicad qué ventajas tiene desarrollar los componentes de forma aislada, qué es una *story* y qué diferencia hay entre `args`, *controls* y *actions*.
+
 ## Requisitos
 
 - Repositorio con la estructura del enunciado, ramas protegidas, una rama por funcionalidad, *pull requests* y un conflicto resuelto.
@@ -149,6 +169,7 @@ Material de referencia: apartado 7 de la [UD4](../../ud4.md).
 - Props validadas con PropTypes en los componentes principales.
 - Variables CSS usadas en los módulos.
 - Ningún error ni aviso en la consola del navegador.
+- Storybook con *stories* de los componentes principales y de todas sus variantes, *controls*, página *Docs* y complemento de accesibilidad.
 - Etiqueta `v1` en `main`.
 
 ## Criterios de finalización
@@ -157,6 +178,7 @@ Material de referencia: apartado 7 de la [UD4](../../ud4.md).
 - Si se añade un elemento o una categoría a los datos, aparece en la página sin tocar ningún componente, y todos los totales y la media se actualizan solos.
 - Si se cambia un elemento a no disponible o destacado en los datos, la página lo refleja.
 - El historial de Git muestra un desarrollo progresivo, con una rama y un *pull request* por funcionalidad.
+- Storybook arranca con `npm run storybook` y muestra todas las variantes de los componentes sin errores.
 
 ## Entrega
 
@@ -166,6 +188,7 @@ Además de lo indicado en el [contenido de cada entrega](../enunciado_proyecto.m
 - El árbol de componentes: qué componente contiene a cuál y qué props recibe cada uno.
 - Capturas de la página completa y de los casos especiales: elemento no disponible, destacado, dato opcional que falta y categoría sin elementos.
 - La investigación de Git: flujo de ramas, reglas de protección, un *pull request* y el conflicto resuelto.
+- La investigación de Storybook: instalación, una *story* explicada línea a línea, capturas de las variantes de `Tarjeta`, del panel de *controls* y de la página *Docs*, y los avisos de accesibilidad corregidos (antes y después).
 
 ---
 
