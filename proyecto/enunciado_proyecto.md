@@ -110,14 +110,14 @@ Cada versión se entrega en Moodle e incluye:
    - Los cambios realizados, capturas de las pruebas y las evidencias que pida el apartado Entrega de la versión.
    - Para cada investigación, un apartado propio: qué habéis elegido y por qué, cómo funciona, cómo lo habéis aplicado, qué problemas habéis encontrado y qué fuentes habéis consultado.
    - Una tabla con las funcionalidades desarrolladas y los enlaces a sus *pull requests*.
-   - La declaración del uso de herramientas de IA en el código: qué herramienta, para qué y qué habéis revisado o cambiado del resultado.
+   - Si se ha usado IA en alguna investigación, la declaración de su uso: qué herramienta, para qué y cómo habéis comprobado la información obtenida.
 3. En la versión 2, el vídeo demostrativo descrito en su apartado Entrega.
 
 ### La memoria en PDF
 
 La memoria es una parte fundamental de cada entrega, no un añadido: es donde se demuestra que se entiende lo que se ha hecho y por qué. En ella se valora especialmente el trabajo de investigación, que solo cuenta como realizado si está documentado.
 
-> **La memoria no se puede hacer con IA.** Tiene que estar redactada por el propio alumno, con sus palabras, sus capturas y sus explicaciones. Se puede usar IA como apoyo en el código, declarándolo, pero no para escribir ni para reformular el texto de la memoria.
+> **La memoria no se puede hacer con IA.** Tiene que estar redactada por el propio alumno, con sus palabras, sus capturas y sus explicaciones. Tampoco se puede usar IA para escribir el código del proyecto. Únicamente se permite como apoyo en las investigaciones, para buscar información o entender un concepto, y siempre declarándolo en la memoria, pero nunca para escribir ni reformular su texto.
 >
 > Si se detecta que la memoria, o una parte de ella, está generada con IA, esa versión se calificará con un 0,0. En caso de duda, el profesor podrá pedir que se explique en persona cualquier apartado de la memoria.
 
@@ -158,7 +158,7 @@ La aplicación se mostrará funcionando desde la etiqueta `v2`.
 1. **Control de versiones con Git.** Es obligatorio y la entrega se hará mediante un repositorio remoto (GitHub, GitLab...) al que el profesor tenga acceso. Cada funcionalidad se desarrollará en su propia rama. Se valorará el desarrollo incremental a través del historial de *commits*, *pull requests* y etiquetas. No se aceptarán proyectos con uno o muy pocos *commits* subidos al final.
 2. **Autoría del código.** Si el alumno no sabe explicar el código cuando se le pregunta, la nota de esa versión podrá reducirse, hasta un 0,0.
 3. **Documentación en PDF.** Cada versión incluye su memoria, que es obligatoria y forma parte de la nota. Una entrega sin memoria no se evaluará y una investigación que no esté documentada se considerará no realizada.
-4. **Memoria sin IA.** La memoria debe estar redactada por el alumno. Una memoria generada total o parcialmente con IA supondrá un 0,0 en esa versión.
+4. **Uso de IA.** No se permite usar IA ni para el código ni para la memoria, que deben estar hechos por el alumno. Solo se admite como apoyo en las investigaciones, declarándolo en la memoria. Un código o una memoria generados total o parcialmente con IA supondrán un 0,0 en esa versión.
 5. **Defensas.** La defensa final es obligatoria. Las defensas de cada entrega quedan a criterio del profesor.
 
    > Si el código entregado no coincide con lo que se muestra en una defensa, esa versión se calificará automáticamente con un 0,0.
