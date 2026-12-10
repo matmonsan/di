@@ -24,7 +24,7 @@ El proyecto es evolutivo: la versión 2 se construye sobre la versión 1, no des
 2. Estado y efectos con *hooks*, formularios validados y estado global con Context API.
 3. Varias páginas con React Router, incluidas rutas con parámetros, anidadas y privadas.
 4. Un diseño adaptable y accesible construido con Material UI.
-5. Una API REST propia en Node.js con Express, generada con ayuda de IA y validada, de la que la aplicación lee y guarda los datos.
+5. Una API REST propia en Node.js con Express, validada, de la que la aplicación lee y guarda los datos.
 
 La mayoría de los contenidos se trabajan en clase en las unidades [UD4](../ud4.md) y [UD5](../ud5.md). Las partes que no se explican en clase aparecen marcadas como <span class="investigacion">Investigación</span>: son obligatorias y en la memoria tendréis que contar qué habéis aprendido, cómo lo habéis aplicado y qué fuentes habéis consultado.
 

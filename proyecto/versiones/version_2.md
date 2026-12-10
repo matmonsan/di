@@ -43,7 +43,7 @@ Material de referencia: apartado 1 de la [UD5](../../ud5.md).
 
 ### 2. API propia
 
-Cread en la carpeta `api/` una API REST con Node.js y Express, generada con ayuda de una herramienta de IA y validada después por vosotros.
+Cread en la carpeta `api/` una API REST con Node.js y Express, y validadla.
 
 - Al menos dos recursos relacionados: los elementos de la versión 1 y el recurso relacionado de vuestra temática (préstamos, reservas, comentarios...). Las categorías pueden ser un tercer recurso o un dato fijo de la API.
 - CRUD completo de al menos uno de los recursos.
@@ -52,7 +52,7 @@ Cread en la carpeta `api/` una API REST con Node.js y Express, generada con ayud
 - Los datos de la versión 1 son los datos iniciales de la API.
 - Un archivo `.http` con las pruebas de todas las rutas, incluidas las que tienen que fallar.
 
-Validad la API siguiendo el apartado 9.4 de los apuntes y su lista de comprobación. Guardad los *prompts* que hayáis usado: van en la memoria.
+Validad la API siguiendo el apartado 9.4 de los apuntes y su lista de comprobación.
 
 Material de referencia: apartados 9.1 a 9.4 de la [UD5](../../ud5.md).
 
@@ -178,7 +178,7 @@ Además de lo indicado en el [contenido de cada entrega](../enunciado_proyecto.m
 
 - **Diseño:** personas, escenarios, mapa de navegación, wireframes y guía de estilo.
 - **Arquitectura:** árbol de componentes, contextos y rutas.
-- **API:** *prompts* utilizados, tabla de validación (prueba, resultado esperado, resultado obtenido, error encontrado y corrección) y lista de comprobación.
+- **API:** tabla de validación (prueba, resultado esperado, resultado obtenido, error encontrado y corrección) y lista de comprobación.
 - **Accesibilidad:** capturas de Lighthouse y WAVE de cada vista, justificación de los atributos ARIA y resultado de la prueba con el teclado.
 - **Usabilidad:** tareas de la prueba con usuarios, resultados y cambios realizados.
 - **Investigaciones:** pruebas automatizadas (configuración, qué comprueba cada prueba y captura de la ejecución) y despliegue (servicios elegidos, pasos seguidos, configuración de variables de entorno y URL).
