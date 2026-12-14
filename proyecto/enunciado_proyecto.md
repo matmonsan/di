@@ -155,7 +155,7 @@ La aplicación se mostrará funcionando desde la etiqueta `v2`.
 
 ### Normas
 
-1. **Control de versiones con Git.** Es obligatorio y la entrega se hará mediante un repositorio remoto (GitHub, GitLab...) al que el profesor tenga acceso. Cada funcionalidad se desarrollará en su propia rama. Se valorará el desarrollo incremental a través del historial de *commits*, *pull requests* y etiquetas. No se aceptarán proyectos con uno o muy pocos *commits* subidos al final.
+1. **Control de versiones con Git.** Es obligatorio y la entrega se hará mediante un repositorio remoto público (GitHub, GitLab...). Cada funcionalidad se desarrollará en su propia rama. Se valorará el desarrollo incremental a través del historial de *commits*, *pull requests* y etiquetas. No se aceptarán proyectos con uno o muy pocos *commits* subidos al final.
 2. **Autoría del código.** Si el alumno no sabe explicar el código cuando se le pregunta, la nota de esa versión podrá reducirse, hasta un 0,0.
 3. **Documentación en PDF.** Cada versión incluye su memoria, que es obligatoria y forma parte de la nota. Una entrega sin memoria no se evaluará y una investigación que no esté documentada se considerará no realizada.
 4. **Uso de IA.** No se permite usar IA ni para el código ni para la memoria, que deben estar hechos por el alumno. Solo se admite como apoyo en las investigaciones, declarándolo en la memoria. Un código o una memoria generados total o parcialmente con IA supondrán un 0,0 en esa versión.

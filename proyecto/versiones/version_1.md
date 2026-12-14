@@ -79,7 +79,6 @@ frontend/src/
 
 - Cada componente va en su propio archivo con `export default` y tiene su propio `.module.css` con el mismo nombre.
 - `App.jsx` importa los datos y se los pasa a los componentes por props. Los componentes no importan los datos directamente, salvo que esté justificado en la memoria.
-- Validad las props de los componentes principales con PropTypes (apartado 4.5 de los apuntes).
 
 Material de referencia: apartados 2 y 4 de la [UD4](../../ud4.md).
 
@@ -154,7 +153,7 @@ Storybook permite ver, probar y documentar cada componente por separado, fuera d
 2. ***Stories* de los componentes principales.** Al menos `Tarjeta`, `Seccion`, las estrellas de la valoración y otros dos componentes a vuestra elección, cada uno con su archivo `NombreComponente.stories.jsx` junto al componente.
 3. **Variantes.** Cada componente tendrá una *story* por cada caso que pueda darse con los datos. En `Tarjeta`, como mínimo: normal, no disponible, destacado y con un dato opcional que falta. En las estrellas, las valoraciones de 1 a 5.
 4. ***Args* y *controls*.** Las props se definen con `args`, de forma que desde el panel de Storybook se puedan cambiar los valores y ver el resultado al momento. Las acciones de los botones (`onClick`...) se registran en el panel *Actions*.
-5. **Documentación automática.** Activad la página *Docs* de cada componente, que se genera a partir de las props validadas con PropTypes, y añadid una breve descripción de qué hace el componente y cuándo se usa.
+5. **Documentación automática.** Activad la página *Docs* de cada componente, que se genera a partir de las props del componente, y añadid una breve descripción de qué hace el componente y cuándo se usa.
 6. **Accesibilidad.** Instalad el complemento de accesibilidad (`@storybook/addon-a11y`), revisad los avisos que muestra en cada componente y corregid al menos dos.
 7. **Tema de la aplicación.** Las *stories* deben verse con las mismas variables CSS de `index.css` que la aplicación: investigad cómo cargar los estilos globales en Storybook.
 
@@ -166,7 +165,6 @@ En la memoria explicad qué ventajas tiene desarrollar los componentes de forma 
 - Proyecto Vite organizado, con un componente por archivo y un módulo CSS por componente.
 - Todos los datos se muestran desde los arrays de `src/data/`: no hay ningún contenido de los datos escrito en el JSX.
 - Listas con `key`, condicionales y datos derivados calculados.
-- Props validadas con PropTypes en los componentes principales.
 - Variables CSS usadas en los módulos.
 - Ningún error ni aviso en la consola del navegador.
 - Storybook con *stories* de los componentes principales y de todas sus variantes, *controls*, página *Docs* y complemento de accesibilidad.
