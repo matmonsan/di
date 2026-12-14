@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 230" role="img" aria-labelledby="title desc">
+  <title id="title">Proceso iterativo de diseño de una interfaz</title>
+  <desc id="desc">Seis fases en orden: investigar, organizar, bocetar, diseñar y prototipar, implementar y evaluar. Desde evaluar, una flecha vuelve a investigar para iterar.</desc>
+  <defs>
+    <marker id="arrow-blue" viewBox="0 0 10 10" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" refX="9" refY="5" orient="auto">
+      <path d="M0 0 10 5 0 10z" fill="#3b82b7"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" refX="9" refY="5" orient="auto">
+      <path d="M0 0 10 5 0 10z" fill="#24845a"/>
+    </marker>
+    <style>
+      text { font-family: system-ui, sans-serif; fill: #20344d; }
+      .head { font-size: 17px; font-weight: 700; }
+      .num { font-size: 13px; font-weight: 700; fill: #3b82b7; }
+      .small { font-size: 14px; fill: #52657a; }
+    </style>
+  </defs>
+  <rect width="1000" height="230" rx="18" fill="#f5f8fc"/>
+  <g>
+    <rect x="20" y="40" width="140" height="76" rx="14" fill="#eaf2fc" stroke="#8bb4e8" stroke-width="2"/>
+    <text x="90" y="64" text-anchor="middle" class="num">1</text>
+    <text x="90" y="90" text-anchor="middle" class="head">Investigar</text>
+    <rect x="184" y="40" width="140" height="76" rx="14" fill="#fff" stroke="#c7d2df" stroke-width="2"/>
+    <text x="254" y="64" text-anchor="middle" class="num">2</text>
+    <text x="254" y="90" text-anchor="middle" class="head">Organizar</text>
+    <rect x="348" y="40" width="140" height="76" rx="14" fill="#fff" stroke="#c7d2df" stroke-width="2"/>
+    <text x="418" y="64" text-anchor="middle" class="num">3</text>
+    <text x="418" y="90" text-anchor="middle" class="head">Bocetar</text>
+    <rect x="512" y="40" width="140" height="76" rx="14" fill="#fff" stroke="#c7d2df" stroke-width="2"/>
+    <text x="582" y="64" text-anchor="middle" class="num">4</text>
+    <text x="582" y="86" text-anchor="middle" class="head">Diseñar /</text>
+    <text x="582" y="106" text-anchor="middle" class="head">Prototipar</text>
+    <rect x="676" y="40" width="140" height="76" rx="14" fill="#fff" stroke="#c7d2df" stroke-width="2"/>
+    <text x="746" y="64" text-anchor="middle" class="num">5</text>
+    <text x="746" y="90" text-anchor="middle" class="head">Implementar</text>
+    <rect x="840" y="40" width="140" height="76" rx="14" fill="#eaf7ef" stroke="#abd2b7" stroke-width="2"/>
+    <text x="910" y="64" text-anchor="middle" class="num">6</text>
+    <text x="910" y="90" text-anchor="middle" class="head">Evaluar</text>
+  </g>
+  <path d="M162 78h18" stroke="#3b82b7" stroke-width="3" marker-end="url(#arrow-blue)"/>
+  <path d="M326 78h18" stroke="#3b82b7" stroke-width="3" marker-end="url(#arrow-blue)"/>
+  <path d="M490 78h18" stroke="#3b82b7" stroke-width="3" marker-end="url(#arrow-blue)"/>
+  <path d="M654 78h18" stroke="#3b82b7" stroke-width="3" marker-end="url(#arrow-blue)"/>
+  <path d="M818 78h18" stroke="#3b82b7" stroke-width="3" marker-end="url(#arrow-blue)"/>
+  <path d="M910 118v62H90v-58" stroke="#24845a" stroke-width="3" fill="none" stroke-dasharray="8 6" marker-end="url(#arrow-green)"/>
+  <text x="500" y="206" text-anchor="middle" class="small">iterar: los resultados de la evaluación vuelven a la investigación</text>
+</svg>

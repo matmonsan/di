@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 420" role="img" aria-labelledby="title desc">
+  <title id="title">Enrutamiento en el cliente: cada URL decide qué componentes se renderizan</title>
+  <desc id="desc">La ruta / muestra Layout e Inicio; /productos, Layout y ListaProductos; /productos/3, Layout y DetalleProducto con id 3; /cuenta, Layout, RutaPrivada y Cuenta; cualquier otra ruta, Layout y NoEncontrada. Todo se renderiza dentro de #root sin recargar la página.</desc>
+  <defs>
+    <marker id="arrow-blue" viewBox="0 0 10 10" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" refX="9" refY="5" orient="auto">
+      <path d="M0 0 10 5 0 10z" fill="#3b82b7"/>
+    </marker>
+    <style>
+      text { font-family: system-ui, sans-serif; fill: #20344d; }
+      .col { font-size: 16px; font-weight: 700; fill: #52657a; }
+      .url { font-family: ui-monospace, Consolas, monospace; font-size: 16px; fill: #1f5f96; }
+      .comp { font-family: ui-monospace, Consolas, monospace; font-size: 16px; }
+      .lay { font-family: ui-monospace, Consolas, monospace; font-size: 16px; fill: #52657a; }
+    </style>
+  </defs>
+  <rect width="1000" height="420" rx="18" fill="#f5f8fc"/>
+  <text x="40" y="44" class="col">URL del navegador</text>
+  <text x="400" y="44" class="col">Componentes que se renderizan dentro de #root</text>
+  <g>
+    <rect x="30" y="66" width="270" height="52" rx="12" fill="#eaf2fc" stroke="#8bb4e8" stroke-width="2"/>
+    <text x="50" y="98" class="url">/</text>
+    <rect x="390" y="66" width="580" height="52" rx="12" fill="#fff" stroke="#c7d2df" stroke-width="2"/>
+    <text x="410" y="98" class="lay">&lt;Layout&gt; +</text><text x="530" y="98" class="comp">&lt;Inicio /&gt;</text>
+
+    <rect x="30" y="134" width="270" height="52" rx="12" fill="#eaf2fc" stroke="#8bb4e8" stroke-width="2"/>
+    <text x="50" y="166" class="url">/productos</text>
+    <rect x="390" y="134" width="580" height="52" rx="12" fill="#fff" stroke="#c7d2df" stroke-width="2"/>
+    <text x="410" y="166" class="lay">&lt;Layout&gt; +</text><text x="530" y="166" class="comp">&lt;ListaProductos /&gt;</text>
+
+    <rect x="30" y="202" width="270" height="52" rx="12" fill="#eaf2fc" stroke="#8bb4e8" stroke-width="2"/>
+    <text x="50" y="234" class="url">/productos/3</text>
+    <rect x="390" y="202" width="580" height="52" rx="12" fill="#fff" stroke="#c7d2df" stroke-width="2"/>
+    <text x="410" y="234" class="lay">&lt;Layout&gt; +</text><text x="530" y="234" class="comp">&lt;DetalleProducto id="3" /&gt;</text>
+
+    <rect x="30" y="270" width="270" height="52" rx="12" fill="#eaf2fc" stroke="#8bb4e8" stroke-width="2"/>
+    <text x="50" y="302" class="url">/cuenta</text>
+    <rect x="390" y="270" width="580" height="52" rx="12" fill="#fff" stroke="#c7d2df" stroke-width="2"/>
+    <text x="410" y="302" class="lay">&lt;Layout&gt; +</text><text x="530" y="302" class="comp">&lt;RutaPrivada&gt; + &lt;Cuenta /&gt;</text>
+
+    <rect x="30" y="338" width="270" height="52" rx="12" fill="#fff4e5" stroke="#e8b86b" stroke-width="2"/>
+    <text x="50" y="370" class="url">/cualquier-otra</text>
+    <rect x="390" y="338" width="580" height="52" rx="12" fill="#fff" stroke="#c7d2df" stroke-width="2"/>
+    <text x="410" y="370" class="lay">&lt;Layout&gt; +</text><text x="530" y="370" class="comp">&lt;NoEncontrada /&gt;</text>
+  </g>
+  <path d="M304 92h80" stroke="#3b82b7" stroke-width="3" marker-end="url(#arrow-blue)"/>
+  <path d="M304 160h80" stroke="#3b82b7" stroke-width="3" marker-end="url(#arrow-blue)"/>
+  <path d="M304 228h80" stroke="#3b82b7" stroke-width="3" marker-end="url(#arrow-blue)"/>
+  <path d="M304 296h80" stroke="#3b82b7" stroke-width="3" marker-end="url(#arrow-blue)"/>
+  <path d="M304 364h80" stroke="#3b82b7" stroke-width="3" marker-end="url(#arrow-blue)"/>
+</svg>

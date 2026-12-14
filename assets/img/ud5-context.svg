@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 450" role="img" aria-labelledby="title desc">
+  <title id="title">Context API: el Provider ofrece un valor a todo su subárbol</title>
+  <desc id="desc">TemaContext envuelve a App, Layout, Header, Menu y Avatar. Los componentes intermedios no reciben props; Avatar lee el valor directamente con useContext(TemaContext).</desc>
+  <defs>
+    <marker id="arrow-green" viewBox="0 0 10 10" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" refX="9" refY="5" orient="auto">
+      <path d="M0 0 10 5 0 10z" fill="#24845a"/>
+    </marker>
+    <style>
+      text { font-family: system-ui, sans-serif; fill: #20344d; }
+      .head { font-size: 18px; font-weight: 700; }
+      .code { font-family: ui-monospace, Consolas, monospace; font-size: 16px; font-weight: 700; fill: #1f5f96; }
+      .small { font-size: 14px; fill: #52657a; }
+      .ok { font-size: 15px; fill: #1d6b48; }
+    </style>
+  </defs>
+  <rect width="1000" height="450" rx="18" fill="#f5f8fc"/>
+  <rect x="20" y="20" width="960" height="410" rx="16" fill="#eaf2fc" fill-opacity="0.55" stroke="#8bb4e8" stroke-width="2" stroke-dasharray="10 6"/>
+  <text x="44" y="52" class="code">&lt;TemaContext value={...}&gt;</text>
+  <text x="300" y="52" class="small">Provider: «emite» el valor para todo su subárbol</text>
+  <path d="M60 124v46h56M140 196v46h56M220 268v46h56M300 340v46h56" stroke="#c7d2df" stroke-width="2" fill="none"/>
+  <rect x="40" y="72" width="220" height="52" rx="14" fill="#fff" stroke="#c7d2df" stroke-width="2"/>
+  <text x="150" y="104" text-anchor="middle" class="head">App</text>
+  <rect x="120" y="144" width="220" height="52" rx="14" fill="#fff" stroke="#c7d2df" stroke-width="2"/>
+  <text x="230" y="176" text-anchor="middle" class="head">Layout</text>
+  <rect x="200" y="216" width="220" height="52" rx="14" fill="#fff" stroke="#c7d2df" stroke-width="2"/>
+  <text x="310" y="248" text-anchor="middle" class="head">Header</text>
+  <rect x="280" y="288" width="220" height="52" rx="14" fill="#fff" stroke="#c7d2df" stroke-width="2"/>
+  <text x="390" y="320" text-anchor="middle" class="head">Menu</text>
+  <rect x="360" y="360" width="220" height="52" rx="14" fill="#eaf7ef" stroke="#abd2b7" stroke-width="2"/>
+  <text x="470" y="392" text-anchor="middle" class="head">Avatar</text>
+  <text x="470" y="180" class="small">Los intermedios no reciben props</text>
+  <text x="470" y="200" class="small">del tema: no saben que existe.</text>
+  <path d="M840 64v322H584" stroke="#24845a" stroke-width="3" fill="none" marker-end="url(#arrow-green)"/>
+  <text x="620" y="376" class="ok">useContext(TemaContext)</text>
+  <text x="852" y="230" class="ok">lo «recibe»</text>
+  <text x="852" y="250" class="ok">directamente</text>
+</svg>

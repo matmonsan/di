@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 420" role="img" aria-labelledby="title desc">
+  <title id="title">Prop drilling: props que atraviesan componentes intermedios</title>
+  <desc id="desc">App guarda usuario y tema. Layout, Header y Menu reciben esas props solo para pasarlas a sus hijos. Únicamente Avatar, en el nivel más profundo, usa usuario.</desc>
+  <defs>
+    <marker id="arrow-blue" viewBox="0 0 10 10" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" refX="9" refY="5" orient="auto">
+      <path d="M0 0 10 5 0 10z" fill="#3b82b7"/>
+    </marker>
+    <style>
+      text { font-family: system-ui, sans-serif; fill: #20344d; }
+      .head { font-size: 18px; font-weight: 700; }
+      .body { font-size: 15px; }
+      .small { font-size: 14px; fill: #52657a; }
+      .warn { font-size: 15px; fill: #9a5b00; }
+      .ok { font-size: 15px; font-weight: 700; fill: #1d6b48; }
+    </style>
+  </defs>
+  <rect width="1000" height="420" rx="18" fill="#f5f8fc"/>
+  <rect x="40" y="26" width="240" height="56" rx="14" fill="#eaf2fc" stroke="#8bb4e8" stroke-width="2"/>
+  <text x="160" y="51" text-anchor="middle" class="head">App</text>
+  <text x="160" y="72" text-anchor="middle" class="small">estado: usuario, tema</text>
+  <rect x="120" y="106" width="240" height="56" rx="14" fill="#fff4e5" stroke="#e8b86b" stroke-width="2"/>
+  <text x="240" y="140" text-anchor="middle" class="head">Layout</text>
+  <rect x="200" y="186" width="240" height="56" rx="14" fill="#fff4e5" stroke="#e8b86b" stroke-width="2"/>
+  <text x="320" y="220" text-anchor="middle" class="head">Header</text>
+  <rect x="280" y="266" width="240" height="56" rx="14" fill="#fff4e5" stroke="#e8b86b" stroke-width="2"/>
+  <text x="400" y="300" text-anchor="middle" class="head">Menu</text>
+  <rect x="360" y="346" width="240" height="56" rx="14" fill="#eaf7ef" stroke="#abd2b7" stroke-width="2"/>
+  <text x="480" y="380" text-anchor="middle" class="head">Avatar</text>
+  <path d="M80 84v50h36" stroke="#3b82b7" stroke-width="3" fill="none" marker-end="url(#arrow-blue)"/>
+  <path d="M160 164v50h36" stroke="#3b82b7" stroke-width="3" fill="none" marker-end="url(#arrow-blue)"/>
+  <path d="M240 244v50h36" stroke="#3b82b7" stroke-width="3" fill="none" marker-end="url(#arrow-blue)"/>
+  <path d="M320 324v50h36" stroke="#3b82b7" stroke-width="3" fill="none" marker-end="url(#arrow-blue)"/>
+  <text x="92" y="100" class="small">usuario, tema</text>
+  <text x="172" y="180" class="small">usuario, tema</text>
+  <text x="252" y="260" class="small">usuario</text>
+  <text x="332" y="340" class="small">usuario</text>
+  <text x="640" y="140" class="warn">Recibe usuario y tema solo para pasarlos</text>
+  <text x="640" y="220" class="warn">Recibe usuario y tema solo para pasarlos</text>
+  <text x="640" y="300" class="warn">Recibe usuario solo para pasarlo</text>
+  <text x="640" y="380" class="ok">¡Por fin usa usuario!</text>
+  <path d="M370 134h262M450 214h182M530 294h102M610 374h22" stroke="#c7d2df" stroke-width="2" stroke-dasharray="4 5"/>
+</svg>
