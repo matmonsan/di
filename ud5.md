@@ -105,13 +105,63 @@ En React estos estados se implementan con renderizado condicional, como vimos en
 >
 > **Vídeo recomendado**
 >
-> [![React.js Hooks en menos de 20 minutos](https://img.youtube.com/vi/ISGCTngdp8c/hqdefault.jpg)](https://www.youtube.com/watch?v=ISGCTngdp8c)
+> [![useState en minutos: qué es un hook y cómo controlar el estado (React 18 + Vite)](https://img.youtube.com/vi/pNuyMhIptyc/hqdefault.jpg)](https://www.youtube.com/watch?v=pNuyMhIptyc)
 >
-> [React.js Hooks en menos de 20 minutos (YouTube)](https://www.youtube.com/watch?v=ISGCTngdp8c)
+> [useState en minutos: qué es un hook y cómo controlar el estado (React 18 + Vite) (YouTube)](https://www.youtube.com/watch?v=pNuyMhIptyc)
 
 ## 2.1 ¿Qué son los hooks?
 
-Los hooks son funciones que permiten a los componentes funcionales usar el estado y otras características de React. Se introdujeron en React 16.8 y su nombre siempre empieza por `use`. Los principales son:
+Para entender qué es un hook hay que partir de qué es un componente:
+
+1. Un componente es una función de JavaScript que devuelve JSX.
+2. React llama a esa función cada vez que necesita pintar el componente. La primera vez que aparece en pantalla y, después, cada vez que algo cambia. Cada una de esas llamadas se llama renderizado.
+3. Cada vez que se llama a la función, sus variables se crean de nuevo desde cero. Cuando la función termina, esas variables desaparecen. Por eso un componente, por sí solo, no puede guardar un dato de un renderizado al siguiente ni hacer nada después de pintarse.
+
+```jsx
+function Contador() {
+  let cuenta = 0; // se crea con valor 0 en CADA renderizado
+
+  const sumar = () => {
+    cuenta++;
+  };
+
+  return <button onClick={sumar}>{cuenta}</button>;
+}
+// Al pulsar, cuenta pasa a 1, pero React no vuelve a pintar el componente.
+// Y si lo volviera a pintar, la función se ejecutaría otra vez y cuenta volvería a 0.
+```
+
+Un hook es una función que proporciona React y que se llama dentro de un componente para pedirle a React algo que la función del componente no puede hacer por sí misma. Por ejemplo:
+
+- `useState` le pide a React que guarde un valor fuera de la función del componente, que lo devuelva en cada renderizado y que vuelva a pintar el componente cuando ese valor cambie.
+- `useEffect` le pide a React que ejecute un código después de pintar el componente (por ejemplo, una petición a una API).
+- `useRef` le pide a React que guarde un valor que no se pierda entre renderizados, pero sin volver a pintar el componente cuando cambia.
+
+```jsx
+import { useState } from "react";
+
+function Contador() {
+  const [cuenta, setCuenta] = useState(0); // React guarda el valor; la primera vez vale 0
+
+  const sumar = () => {
+    setCuenta(cuenta + 1);
+  };
+
+  return <button onClick={sumar}>{cuenta}</button>;
+}
+// Al pulsar, setCuenta guarda el nuevo valor en React y React vuelve a llamar a Contador.
+// En esa nueva llamada, useState ya no devuelve 0, sino el valor guardado (1, 2, 3...).
+```
+
+En resumen: los datos que maneja un hook no se guardan en la función del componente, sino en React. El hook es la forma de leerlos y modificarlos desde el componente.
+
+Algunos datos prácticos:
+
+- Su nombre siempre empieza por `use` (`useState`, `useEffect`...). Así React y las herramientas del editor saben que son hooks.
+- Solo funcionan dentro de componentes de función (los que se usan hoy en React). Existen desde React 16.8 (2019).
+- React no identifica cada hook por su nombre, sino por el orden en que se llaman dentro del componente. Por eso hay que seguir las reglas del apartado 2.1.1.
+
+Los principales hooks son:
 
 - **`useState`:** añade estado local a un componente.
 - **`useEffect`:** ejecuta efectos secundarios (peticiones a una API, temporizadores, suscripciones, sincronización con el DOM o `localStorage`).
@@ -138,13 +188,40 @@ El plugin `eslint-plugin-react-hooks` de la plantilla de Vite detecta estas infr
 
 ## 2.2 `useState`: el estado del componente
 
+El estado de un componente son los datos que pueden cambiar mientras la aplicación está abierta y que, cuando cambian, deben hacer que cambie lo que se ve en pantalla. Algunos ejemplos:
+
+- El número que muestra un contador.
+- Si un menú desplegable está abierto o cerrado.
+- El texto que el usuario está escribiendo en un campo.
+- La lista de tareas de una aplicación de tareas.
+- Los datos que han llegado de una API y si todavía se están cargando.
+
+Si un dato no cambia nunca, o si cambia pero no afecta a lo que se ve, no necesita ser estado.
+
+Conviene no confundir el estado con las props:
+
+| | Props | Estado |
+| --- | --- | --- |
+| ¿De dónde vienen? | Del componente padre, que las pasa como atributos. | Del propio componente, que las crea con `useState`. |
+| ¿Quién puede cambiarlas? | Solo el padre. El hijo las recibe y no puede modificarlas. | Solo el componente que las creó, mediante su función `set...`. |
+| ¿Para qué sirven? | Para configurar un componente desde fuera. | Para que el componente recuerde datos que cambian con el uso. |
+| Ejemplo | `<Boton texto="Enviar" />` | `const [abierto, setAbierto] = useState(false);` |
+
+Un mismo dato puede ser estado en un componente y prop en otro: el padre lo guarda en su estado y se lo pasa a un hijo como prop (apartados 2.2.7 y 2.2.8).
+
 ### 2.2.1 ¿Por qué no basta con una variable?
 
 ```jsx
 function Contador() {
   let contador = 0;
+
+  const sumar = () => {
+    contador++;
+    console.log(contador);
+  };
+
   return (
-    <button onClick={() => { contador++; console.log(contador); }}>
+    <button onClick={sumar}>
       Pulsado {contador} veces
     </button>
   );
@@ -168,12 +245,24 @@ function Contador() {
   //     ▲ valor    ▲ función para    ▲ valor inicial
   //       actual     actualizarlo
 
+  const sumar = () => {
+    setContador(contador + 1);
+  };
+
+  const restar = () => {
+    setContador(contador - 1);
+  };
+
+  const reiniciar = () => {
+    setContador(0);
+  };
+
   return (
     <div>
       <p>Has pulsado {contador} veces</p>
-      <button onClick={() => setContador(contador + 1)}>Sumar</button>
-      <button onClick={() => setContador(contador - 1)}>Restar</button>
-      <button onClick={() => setContador(0)}>Reiniciar</button>
+      <button onClick={sumar}>Sumar</button>
+      <button onClick={restar}>Restar</button>
+      <button onClick={reiniciar}>Reiniciar</button>
     </div>
   );
 }
@@ -181,40 +270,189 @@ function Contador() {
 
 `useState` devuelve un array con dos elementos que desestructuramos: el valor actual y la función de actualización (por convenio, `setNombre`). Cada llamada a `setContador` programa un nuevo renderizado con el nuevo valor.
 
+Las funciones que responden a los eventos (`sumar`, `restar`, `reiniciar`) se declaran dentro del componente, antes del `return`, como funciones flecha guardadas en una constante. En el JSX se pasa su nombre sin paréntesis: `onClick={sumar}`. Así React recibe la función y la ejecuta cuando se pulsa el botón. Si se escribiera `onClick={sumar()}`, la función se ejecutaría al pintar el componente, cambiaría el estado, se volvería a pintar... y se entraría en un bucle infinito.
+
+La línea `const [contador, setContador] = useState(0);` es una forma abreviada de escribir esto:
+
+```jsx
+const resultado = useState(0);   // resultado es un array de dos elementos
+const contador = resultado[0];   // el valor actual
+const setContador = resultado[1]; // la función para cambiarlo
+```
+
+Los nombres los eliges tú. Lo habitual es llamar al valor por lo que representa (`contador`, `abierto`, `tareas`) y a la función igual pero con `set` delante (`setContador`, `setAbierto`, `setTareas`).
+
+#### Qué ocurre paso a paso
+
+Con el contador anterior, esto es lo que sucede desde que se abre la página hasta que se pulsa «Sumar» dos veces:
+
+1. React llama a `Contador()` por primera vez. `useState(0)` ve que es la primera vez, guarda el valor `0` y lo devuelve. La pantalla muestra «Has pulsado 0 veces».
+2. El usuario pulsa «Sumar». Se ejecuta `setContador(0 + 1)`. React guarda el `1` y anota que tiene que volver a pintar `Contador`.
+3. React vuelve a llamar a `Contador()`. Esta vez `useState(0)` no usa el `0`: el valor inicial solo se usa en el primer renderizado. Devuelve el valor guardado, `1`. La pantalla muestra «Has pulsado 1 veces».
+4. El usuario vuelve a pulsar. Se ejecuta `setContador(1 + 1)`, React guarda el `2`, vuelve a llamar a `Contador()` y la pantalla muestra «Has pulsado 2 veces».
+
 El ciclo es siempre el mismo:
 
 ![Ciclo de estado en React: renderizado, interacción, actualización del estado y nuevo renderizado](./assets/img/ud4-ciclo-estado.svg)
 
-Cada componente tiene su propio estado: si renderizas dos `<Contador />`, cada uno cuenta por separado.
+Si se llama a la función `set...` con el mismo valor que ya tiene el estado, React no vuelve a pintar el componente.
 
-### 2.2.3 El estado es una «foto» y la función actualizadora
+#### El valor inicial
 
-El valor del estado no cambia inmediatamente al llamar a `setContador`: se mantiene igual durante todo el renderizado actual.
+El valor inicial puede ser de cualquier tipo. Hay que elegir uno que tenga sentido para el primer renderizado:
 
 ```jsx
-function handleClick() {
+const [nombre, setNombre] = useState("");          // texto: un campo vacío
+const [edad, setEdad] = useState(18);              // número
+const [abierto, setAbierto] = useState(false);     // booleano: cerrado al empezar
+const [tareas, setTareas] = useState([]);          // array: lista vacía
+const [usuario, setUsuario] = useState(null);      // null: todavía no hay usuario
+const [filtros, setFiltros] = useState({ texto: "", soloPendientes: false }); // objeto
+```
+
+Si el estado va a ser un array, conviene empezar con `[]` y no con `null` o `undefined`. Así se puede llamar a `tareas.map(...)` desde el primer renderizado sin que falle.
+
+### 2.2.3 Varios estados y un estado por cada componente
+
+Un componente puede llamar a `useState` tantas veces como necesite. Cada llamada crea un estado independiente:
+
+```jsx
+function Perfil() {
+  const [nombre, setNombre] = useState("Ana");
+  const [edad, setEdad] = useState(30);
+  const [modoEdicion, setModoEdicion] = useState(false);
+  // Cambiar la edad no afecta al nombre ni a modoEdicion
+}
+```
+
+Además, cada vez que se usa un componente en la interfaz, React le reserva su propio estado. Si se pintan dos contadores, cada uno cuenta por separado:
+
+```jsx
+function App() {
+  return (
+    <>
+      <Contador /> {/* tiene su propio contador */}
+      <Contador /> {/* tiene otro contador distinto */}
+    </>
+  );
+}
+```
+
+Pulsar «Sumar» en el primero no cambia el segundo. Si se quiere que dos componentes compartan el mismo dato, el estado se debe guardar en su componente padre (apartado 2.2.8).
+
+### 2.2.4 Cambiar lo que se ve según el estado
+
+El estado se usa en el JSX como cualquier otra variable. Lo más habitual es mostrar u ocultar partes de la interfaz, cambiar textos o cambiar estilos según su valor.
+
+Mostrar y ocultar con un booleano:
+
+```jsx
+function Faq() {
+  const [abierto, setAbierto] = useState(false);
+
+  const alternar = () => {
+    setAbierto(!abierto);
+  };
+
+  return (
+    <div>
+      {/* aria-expanded indica a los lectores de pantalla si el contenido que controla
+          el botón está desplegado (true) o plegado (false). Ver apartado 9.4 */}
+      <button onClick={alternar} aria-expanded={abierto}>
+        {abierto ? "Ocultar respuesta" : "Ver respuesta"}
+      </button>
+      {abierto && <p>React es una biblioteca para construir interfaces.</p>}
+    </div>
+  );
+}
+```
+
+`setAbierto(!abierto)` cambia `true` por `false` y al revés. `{abierto && <p>...</p>}` solo pinta el párrafo cuando `abierto` es `true`.
+
+Recordatorio de cómo funciona `&&` (UD4, apartado 3.9): JavaScript evalúa `a && b` de izquierda a derecha. Si `a` es falso, el resultado es `a` y `b` ni se mira. Si `a` es verdadero, el resultado es `b`. En JSX:
+
+- Si `abierto` es `false`, `{abierto && <p>...</p>}` da `false`, y React no pinta nada con `false`.
+- Si `abierto` es `true`, da `<p>...</p>`, y React pinta el párrafo.
+
+Cuidado con los números: `{tareas.length && <p>Hay tareas</p>}` pinta un `0` en pantalla cuando la lista está vacía, porque React sí pinta el número `0`. En ese caso hay que escribir una condición que dé `true` o `false`: `{tareas.length > 0 && <p>Hay tareas</p>}`.
+
+Elegir entre varias opciones con un texto:
+
+```jsx
+function Pestañas() {
+  const [activa, setActiva] = useState("perfil");
+
+  const verPerfil = () => {
+    setActiva("perfil");
+  };
+
+  const verAjustes = () => {
+    setActiva("ajustes");
+  };
+
+  return (
+    <div>
+      <nav>
+        <button onClick={verPerfil} disabled={activa === "perfil"}>Perfil</button>
+        <button onClick={verAjustes} disabled={activa === "ajustes"}>Ajustes</button>
+      </nav>
+      {activa === "perfil" && <p>Datos del perfil</p>}
+      {activa === "ajustes" && <p>Opciones de configuración</p>}
+    </div>
+  );
+}
+```
+
+Guardar lo que escribe el usuario:
+
+```jsx
+function Saludo() {
+  const [nombre, setNombre] = useState("");
+
+  const cambiarNombre = (e) => {
+    setNombre(e.target.value);
+  };
+
+  return (
+    <div>
+      <input value={nombre} onChange={cambiarNombre} aria-label="Nombre" />
+      <p>{nombre === "" ? "Escribe tu nombre" : `Hola, ${nombre}`}</p>
+      <p>Caracteres: {nombre.length}</p>
+    </div>
+  );
+}
+```
+
+Cada vez que se escribe una letra, `onChange` llama a `cambiarNombre` y le pasa el evento `e`. `cambiarNombre` llama a `setNombre` con el texto completo del campo (`e.target.value`), el componente se vuelve a pintar y los dos párrafos se actualizan. Los formularios se tratan con más detalle en el apartado 3.
+
+### 2.2.5 Actualizar el estado a partir del valor anterior
+
+Llamar a `setContador` no cambia `contador` en ese momento. `contador` es una constante que conserva su valor hasta el siguiente renderizado; `setContador` solo le dice a React qué valor debe tener entonces.
+
+```jsx
+const sumarTres = () => {
   setContador(contador + 1);
   setContador(contador + 1);
   setContador(contador + 1);
   console.log(contador); // Sigue mostrando el valor anterior
-}
-// Resultado: solo suma 1, porque las tres llamadas usan el mismo valor de `contador`
+};
+// Si contador vale 0, las tres líneas equivalen a setContador(0 + 1): solo suma 1
 ```
 
-Si el nuevo estado depende del anterior, usa la función actualizadora, que recibe el valor más reciente:
+Cuando el nuevo valor depende del anterior, se le pasa a `set...` una función. React la llama con el valor más reciente del estado y guarda lo que devuelva:
 
 ```jsx
-function handleClick() {
-  setContador((c) => c + 1);
-  setContador((c) => c + 1);
-  setContador((c) => c + 1);
-}
+const sumarTres = () => {
+  setContador((c) => c + 1); // c vale 0, devuelve 1
+  setContador((c) => c + 1); // c vale 1, devuelve 2
+  setContador((c) => c + 1); // c vale 2, devuelve 3
+};
 // Resultado: suma 3
 ```
 
-Recomendación: cuando calcules el nuevo estado a partir del anterior, usa la forma `setX(prev => ...)`.
+Recomendación: si el nuevo estado se calcula a partir del anterior (sumar, alternar un booleano, añadir a una lista), usa `setX(prev => ...)`. Si no depende de él (`setNombre(e.target.value)`, `setContador(0)`), pasa el valor directamente.
 
-### 2.2.4 Estado con objetos y arrays: inmutabilidad
+### 2.2.6 Estado con objetos y arrays: inmutabilidad
 
 React detecta los cambios comparando la referencia del estado anterior con la del nuevo. Si modificas (mutas) un objeto o un array existente, la referencia es la misma y React no vuelve a renderizar. Siempre hay que crear un objeto o array nuevo, normalmente con el operador spread.
 
@@ -233,6 +471,25 @@ setUsuario({ ...usuario, edad: 31 });
 setUsuario((prev) => ({ ...prev, edad: prev.edad + 1 }));
 ```
 
+`{ ...usuario, edad: 31 }` crea un objeto nuevo, copia en él todas las propiedades de `usuario` y después sobrescribe `edad`. El orden importa: si se escribiera `{ edad: 31, ...usuario }`, la copia de `usuario` volvería a poner la edad antigua.
+
+Si el objeto tiene otros objetos dentro, hay que copiar cada nivel que se modifica:
+
+```jsx
+const [usuario, setUsuario] = useState({
+  nombre: "Ana",
+  direccion: { ciudad: "Sevilla", cp: "41001" },
+});
+
+// Cambiar la ciudad: se copia usuario y también direccion
+setUsuario((prev) => ({
+  ...prev,
+  direccion: { ...prev.direccion, ciudad: "Málaga" },
+}));
+```
+
+Si solo se copiara el primer nivel (`{ ...prev }`) y se modificara `prev.direccion.ciudad`, se estaría cambiando el objeto `direccion` original, que es el mismo en el estado anterior y en el nuevo.
+
 **Arrays.** Operaciones habituales sin mutar:
 
 | Operación | Muta (evitar) | Crea un array nuevo |
@@ -241,6 +498,32 @@ setUsuario((prev) => ({ ...prev, edad: prev.edad + 1 }));
 | Eliminar | `splice`, `pop`, `shift` | `arr.filter(x => x.id !== id)` |
 | Modificar | `arr[i] = x` | `arr.map(x => x.id === id ? { ...x, hecho: true } : x)` |
 | Ordenar | `sort`, `reverse` | `arr.toSorted(...)`, `[...arr].sort(...)` |
+| Insertar en una posición | `splice(i, 0, nuevo)` | `[...arr.slice(0, i), nuevo, ...arr.slice(i)]` |
+
+Ejemplos con un array de tareas:
+
+```jsx
+const [tareas, setTareas] = useState([
+  { id: 1, texto: "Estudiar", hecha: false },
+  { id: 2, texto: "Hacer la práctica", hecha: false },
+]);
+
+// Añadir al final
+setTareas((prev) => [...prev, { id: 3, texto: "Repasar", hecha: false }]);
+
+// Eliminar la tarea con id 1
+setTareas((prev) => prev.filter((t) => t.id !== 1));
+
+// Marcar como hecha la tarea con id 2 (el resto se deja igual)
+setTareas((prev) => prev.map((t) => (t.id === 2 ? { ...t, hecha: true } : t)));
+
+// Ordenar por texto
+setTareas((prev) => prev.toSorted((a, b) => a.texto.localeCompare(b.texto)));
+```
+
+`filter`, `map` y `toSorted` no modifican el array original: devuelven uno nuevo, que es justo lo que necesita React.
+
+Ejemplo completo: una lista de la compra en la que se pueden añadir, marcar y eliminar productos.
 
 ```jsx
 import { useState } from "react";
@@ -267,9 +550,13 @@ function ListaCompra() {
     setProductos((prev) => prev.filter((p) => p.id !== id));
   };
 
+  const cambiarTexto = (e) => {
+    setTexto(e.target.value);
+  };
+
   return (
     <section>
-      <input value={texto} onChange={(e) => setTexto(e.target.value)} aria-label="Producto" />
+      <input value={texto} onChange={cambiarTexto} aria-label="Producto" />
       <button onClick={añadir}>Añadir</button>
       <ul>
         {productos.map((p) => (
@@ -287,14 +574,9 @@ function ListaCompra() {
 }
 ```
 
-### 2.2.5 Buenas prácticas con el estado
+En la lista, el checkbox y el botón «Eliminar» necesitan saber a qué producto pertenecen. Por eso no se puede escribir `onClick={eliminar}`: React le pasaría el evento, no el `id`. En este caso, el `onClick` recibe una función flecha mínima, `() => eliminar(p.id)`, que solo se encarga de llamar a la función declarada arriba con el `id` del producto. La lógica sigue estando en `eliminar`, fuera del JSX.
 
-- **No guardes en el estado lo que puedes calcular.** En el ejemplo anterior, el número de productos comprados se calcula al renderizar: `const comprados = productos.filter(p => p.comprado).length;`. Guardarlo en otro estado obligaría a sincronizar ambos y es una fuente de errores.
-- **Varios estados simples o un objeto.** Usa estados separados para valores independientes (`const [abierto, setAbierto]`, `const [filtro, setFiltro]`) y un objeto cuando los valores cambian juntos (los campos de un formulario).
-- **Inicialización perezosa.** Si el valor inicial es costoso de calcular (leer `localStorage`, por ejemplo), pasa una función: `useState(() => leerDeLocalStorage())`. Así solo se ejecuta en el primer renderizado.
-- **Dónde colocar el estado:** en el componente más bajo del árbol que lo necesite; si lo necesitan varios, en su ancestro común (apartado 2.2.7).
-
-### 2.2.6 Comunicación del hijo con el padre mediante callbacks
+### 2.2.7 Comunicación del hijo con el padre mediante callbacks
 
 >
 > **Vídeo recomendado**
@@ -313,12 +595,18 @@ La solución es que el padre le pase al hijo una función como prop, lo que se l
 import { useState } from "react";
 
 // Hijo: no sabe CÓMO se elimina; solo avisa
-const TareaItem = ({ tarea, onEliminar }) => (
-  <li>
-    {tarea.texto}
-    <button onClick={() => onEliminar(tarea.id)}>Eliminar</button>
-  </li>
-);
+const TareaItem = ({ tarea, onEliminar }) => {
+  const eliminar = () => {
+    onEliminar(tarea.id);
+  };
+
+  return (
+    <li>
+      {tarea.texto}
+      <button onClick={eliminar}>Eliminar</button>
+    </li>
+  );
+};
 
 // Intermedio: solo pasa el callback hacia abajo
 const ListaTareas = ({ tareas, onEliminar }) => (
@@ -350,7 +638,7 @@ Fíjate en que `ListaTareas` no usa el callback: solo lo recibe y se lo pasa a c
 
 La idea clave es: los datos bajan por props y los avisos suben por callbacks. Este patrón es la base de toda la interactividad en React. Por convenio, las props que reciben callbacks se llaman `on` + acción (`onEliminar`, `onCambiar`) y las funciones que los atienden, `handle` + acción (`handleEliminar`).
 
-### 2.2.7 Elevar el estado (*lifting state up*)
+### 2.2.8 Elevar el estado (*lifting state up*)
 
 En el apartado anterior viste que un hijo avisa a su padre llamando a una función que recibe por props. Ahora que el padre puede guardar datos en el estado, ese aviso sirve para algo más: compartir un dato entre componentes hermanos.
 
@@ -360,11 +648,15 @@ Por ejemplo, un buscador y la lista que filtra. Los hermanos no se hablan direct
 import { useState } from "react";
 
 function Buscador({ texto, onCambiarTexto }) {
+  const cambiar = (e) => {
+    onCambiarTexto(e.target.value);
+  };
+
   return (
     <input
       type="search"
       value={texto}
-      onChange={(e) => onCambiarTexto(e.target.value)}
+      onChange={cambiar}
       placeholder="Buscar fruta"
       aria-label="Buscar fruta"
     />
@@ -438,7 +730,11 @@ function TituloContador() {
     document.title = `Has pulsado ${contador} veces`;
   }, [contador]); // Se ejecuta cada vez que cambia `contador`
 
-  return <button onClick={() => setContador((c) => c + 1)}>Pulsado {contador}</button>;
+  const sumar = () => {
+    setContador((c) => c + 1);
+  };
+
+  return <button onClick={sumar}>Pulsado {contador}</button>;
 }
 ```
 
@@ -501,7 +797,9 @@ function AnchoVentana() {
 
 ### 2.3.4 Persistir el estado en `localStorage`
 
-Combinando la inicialización perezosa de `useState` y un efecto, el estado sobrevive a la recarga de la página:
+Combinando la inicialización perezosa de `useState` y un efecto, el estado sobrevive a la recarga de la página.
+
+La inicialización perezosa consiste en pasarle a `useState` una función en lugar de un valor: `useState(() => localStorage.getItem("tema"))`. React solo ejecuta esa función en el primer renderizado. Si se escribiera `useState(localStorage.getItem("tema"))`, se leería `localStorage` en cada renderizado aunque el resultado no se use.
 
 ```jsx
 function useTema() {
@@ -1379,7 +1677,7 @@ const handleSubmit = async (e) => {
 
 ## 4.1 El problema: *prop drilling*
 
-En el apartado 2.2.7 vimos que, cuando varios componentes comparten datos, el estado se **eleva** al ancestro común y se pasa hacia abajo por props. Cuando el árbol es profundo, muchos componentes intermedios reciben props que no usan, solo para pasarlas a sus hijos. Es el ***prop drilling*** (perforación de props):
+En el apartado 2.2.8 vimos que, cuando varios componentes comparten datos, el estado se **eleva** al ancestro común y se pasa hacia abajo por props. Cuando el árbol es profundo, muchos componentes intermedios reciben props que no usan, solo para pasarlas a sus hijos. Es el ***prop drilling*** (perforación de props):
 
 ![Prop drilling: Layout, Header y Menu reciben usuario y tema solo para pasarlos; únicamente Avatar los usa](./assets/img/ud5-prop-drilling.svg)
 
@@ -3804,7 +4102,111 @@ Las prácticas siguen el orden de los apartados teóricos. Cada una indica entre
 
 Crea el proyecto `ud5-practica-1-estado`.
 
-**1. Contador avanzado**
+Los ejercicios 1 a 7 trabajan `useState` (apartados 2.1 a 2.2.5). Declara siempre las funciones de los eventos antes del `return` y pásalas por nombre (`onClick={sumar}`).
+
+**1. ¿Por qué no se actualiza?**
+
+Copia este componente en tu proyecto:
+
+```jsx
+function MeGusta() {
+  let likes = 0;
+
+  const darLike = () => {
+    likes = likes + 1;
+    console.log("likes:", likes);
+  };
+
+  return (
+    <div>
+      <p>{likes} me gusta</p>
+      <button onClick={darLike}>Me gusta</button>
+    </div>
+  );
+}
+```
+
+- **a.** Pulsa el botón varias veces y observa la consola y la pantalla. Explica en un comentario, con tus palabras, por qué la consola cambia y la pantalla no.
+- **b.** Corrígelo usando `useState`.
+- **c.** Añade un botón «Ya no me gusta» que reste uno. El contador nunca debe bajar de 0: si vale 0, el botón debe estar desactivado (`disabled`).
+- **d.** Cuando haya 10 o más «me gusta», muestra debajo el texto «¡Publicación popular!».
+
+**2. Interruptor de luz**
+
+Crea un componente `Interruptor` que represente una bombilla.
+
+- **a.** Guarda en un estado booleano si la luz está encendida. Muestra «Encendida» o «Apagada» y un botón cuyo texto cambie entre «Encender» y «Apagar».
+- **b.** Cambia la clase CSS del contenedor según el estado (`luz encendida` / `luz apagada`) para que el fondo sea amarillo o gris.
+- **c.** Añade un segundo estado que cuente cuántas veces se ha encendido la luz. Solo debe aumentar al encender, no al apagar.
+- **d.** Añade al botón el atributo `aria-pressed` con el valor del estado.
+- **e.** Renderiza tres interruptores en `App` («Salón», «Cocina», «Dormitorio», recibidos por props) y comprueba que cada uno funciona por separado.
+
+**3. Votación**
+
+Crea un componente `Votacion` con tres opciones (por ejemplo, «Pizza», «Hamburguesa» y «Sushi»). Cada opción tiene un botón para votar y muestra sus votos.
+
+- **a.** Usa un estado para los votos de cada opción.
+- **b.** Muestra el total de votos. El total no debe guardarse en un estado: se calcula a partir de los otros tres.
+- **c.** Muestra qué opción va ganando, o «Empate» si hay varias con el máximo de votos. Si todavía no hay votos, muestra «Aún no hay votos».
+- **d.** Añade un botón «Reiniciar votación» que ponga todos los votos a 0. Solo debe aparecer si hay al menos un voto.
+- **e.** Explica en un comentario por qué no hace falta guardar el total en un estado.
+
+**4. Preguntas frecuentes**
+
+Crea un componente `Faq` con tres preguntas y sus respuestas. Al pulsar una pregunta se muestra su respuesta.
+
+- **a.** Solo puede haber una respuesta abierta a la vez: al abrir una, se cierra la que estuviera abierta. Usa un único estado que guarde el número de la pregunta abierta (o `null` si no hay ninguna).
+- **b.** Si se pulsa la pregunta que ya está abierta, se cierra.
+- **c.** Cada pregunta muestra delante «▶» si está cerrada y «▼» si está abierta, y su botón tiene `aria-expanded` con el valor correcto.
+- **d.** Explica en un comentario por qué con tres estados booleanos (uno por pregunta) sería más difícil cumplir el apartado a.
+
+**5. Predice el resultado**
+
+Para cada versión de `pulsar`, escribe primero qué número crees que se mostrará después de pulsar el botón una vez, partiendo de `n = 0`. Después compruébalo en el navegador y, si te has equivocado, explica por qué.
+
+```jsx
+function Prediccion() {
+  const [n, setN] = useState(0);
+
+  const pulsar = () => {
+    // Pega aquí cada versión
+  };
+
+  return <button onClick={pulsar}>{n}</button>;
+}
+```
+
+| Versión | Código de `pulsar` |
+| --- | --- |
+| A | `setN(n + 1); setN(n + 1);` |
+| B | `setN((c) => c + 1); setN((c) => c + 1);` |
+| C | `setN(n + 5); setN((c) => c + 1);` |
+| D | `setN((c) => c + 1); setN(n + 5);` |
+| E | `setN(n + 1); console.log(n);` (indica también qué sale en la consola) |
+
+Entrega una tabla con tu predicción, el resultado real y la explicación de cada versión.
+
+**6. Mensaje con límite de caracteres**
+
+Crea un componente `Mensaje` con un `<textarea>` y un botón «Enviar».
+
+- **a.** Guarda el texto en un estado y muestra cuántos caracteres quedan de un máximo de 100.
+- **b.** Si quedan menos de 10, el contador se muestra en rojo (con una clase CSS).
+- **c.** El botón «Enviar» está desactivado si el mensaje está vacío o pasa de 100 caracteres.
+- **d.** Al enviar, el mensaje se guarda en otro estado, el `<textarea>` se vacía y debajo aparece «Último mensaje enviado: ...». Antes de enviar nada, ese texto no aparece.
+- **e.** Añade un botón «Borrar» que vacíe el `<textarea>` sin tocar el último mensaje enviado.
+
+**7. Marcador de baloncesto**
+
+Crea un componente `Marcador` para un partido entre dos equipos, cuyos nombres recibe por props.
+
+- **a.** Cada equipo tiene tres botones: `+1`, `+2` y `+3`. Usa la función actualizadora para sumar los puntos.
+- **b.** Muestra qué equipo va ganando o «Empate». El equipo que va ganando se muestra con una clase CSS que lo resalte.
+- **c.** Añade un botón «Canasta doble de prueba» que llame dos veces seguidas a la función que suma 2 puntos al equipo local. Comprueba que suma 4 y explica qué pasaría si no usaras la función actualizadora.
+- **d.** Añade un botón «Nuevo partido» que ponga los dos marcadores a 0.
+- **e.** Renderiza dos marcadores en `App` (dos partidos distintos) y comprueba que son independientes.
+
+**8. Contador avanzado**
 
 Crea un componente `Contador` con los botones `+1`, `-1`, `+5` y «Reiniciar».
 
@@ -3813,12 +4215,12 @@ Crea un componente `Contador` con los botones `+1`, `-1`, `+5` y «Reiniciar».
 - **c.** Muestra el número en rojo si es mayor que 15 (con una clase CSS, no con `style`).
 - **d.** Renderiza tres contadores independientes en `App` y comprueba que cada uno tiene su estado.
 
-**2. Selector de tema**
+**9. Selector de tema**
 
 - **a.** Reutiliza las variables CSS de la práctica de estilos de la UD4 y crea un hook `useTema` que guarde el tema en `localStorage` y lo aplique a `<html>` con un efecto.
 - **b.** Añade un botón en el `Header` para alternar el tema. Al recargar, debe mantenerse.
 
-**3. Carrito de la compra**
+**10. Carrito de la compra**
 
 Crea una tienda con un catálogo fijo de al menos 6 productos (`id`, `nombre`, `precio`, `imagen`).
 
@@ -3830,7 +4232,7 @@ Crea una tienda con un catálogo fijo de al menos 6 productos (`id`, `nombre`, `
 - **f.** Persiste el carrito con el hook `useLocalStorage`.
 - **g.** Ningún array ni objeto del estado debe mutarse. Revisa tu código buscando `push`, `splice` o asignaciones directas.
 
-**4. Temporizador**
+**11. Temporizador**
 
 - **a.** Crea un componente `Temporizador` con «Iniciar», «Pausar» y «Reiniciar» que muestre minutos y segundos.
 - **b.** Usa `useEffect` con su función de limpieza. Comprueba que al ocultar el componente no quedan temporizadores activos (añade un `console.log` en la limpieza).
