@@ -541,9 +541,7 @@ export default function App() {
 >
 > [React - comunicación de hijo a padre mediante props (YouTube)](https://www.youtube.com/watch?v=A2hRoqV3z84)
 
-En el apartado anterior, `Buscador` cambiaba el estado de `App` llamando a una función que recibía por props. Las props viajan del padre al hijo, pero un hijo no puede cambiar los datos de su padre. Entonces, ¿cómo le dice una tarea a la lista «han pulsado Eliminar en mí»?
-
-La solución es que el padre le pase al hijo una función como prop, lo que se llama un *callback* (en la UD4, apartado 4.2.6, viste que las funciones se pueden pasar como props). El hijo no sabe qué hace esa función: solo la llama cuando ocurre el evento, como quien pulsa un timbre. Es el padre quien decide qué pasa al sonar.
+Un hijo no puede cambiar el estado de su padre. Para hacerlo, el padre le pasa por props una función (un *callback*) y el hijo la llama cuando pasa algo. Es lo que hacía `Buscador` con `onCambiarTexto` en el apartado anterior.
 
 ![Las props descienden de App a TareaItem y el callback onEliminar comunica el evento de vuelta al padre](./assets/img/ud4-callbacks.svg)
 
@@ -588,11 +586,9 @@ export default function App() {
 }
 ```
 
-Al pulsar «Eliminar», `TareaItem` llama a `onEliminar` con el `id` de su tarea. Esa función es en realidad `handleEliminar`, que está en `App`: crea un array nuevo sin esa tarea y lo guarda en el estado. React vuelve a dibujar `App` y la lista aparece sin la tarea eliminada.
+Al pulsar «Eliminar», `TareaItem` llama a `onEliminar(tarea.id)`, que en realidad es `handleEliminar` de `App`, y es `App` quien borra la tarea de su estado.
 
-Fíjate en que `ListaTareas` no usa el callback: solo lo recibe y se lo pasa a cada `TareaItem`. Y en que el hijo nunca modifica las props: quien cambia los datos es siempre el componente que los guarda en su estado.
-
-La idea clave es: los datos bajan por props y los avisos suben por callbacks. Este patrón es la base de toda la interactividad en React. Por convenio, las props que reciben callbacks se llaman `on` + acción (`onEliminar`, `onCambiar`) y las funciones que los atienden, `handle` + acción (`handleEliminar`).
+En resumen: los datos bajan por props y los avisos suben por callbacks. Por convenio, la prop se llama `on` + acción (`onEliminar`) y la función del padre, `handle` + acción (`handleEliminar`).
 
 ## 2.3 `useEffect`: efectos secundarios
 
