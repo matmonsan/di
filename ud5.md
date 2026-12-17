@@ -338,7 +338,7 @@ function App() {
 }
 ```
 
-Pulsar «Sumar» en el primero no cambia el segundo. Si se quiere que dos componentes compartan el mismo dato, el estado se debe guardar en su componente padre (apartado 2.2.7).
+Pulsar «Sumar» en el primero no cambia el segundo. Si se quiere que dos componentes compartan el mismo dato, el estado se debe guardar en su componente padre (apartado 2.2.8).
 
 ### 2.2.4 Cambiar lo que se ve según el estado
 
@@ -483,56 +483,7 @@ setTareas((prev) => prev.filter((t) => t.id !== 1)); // eliminar
 setTareas((prev) => prev.map((t) => (t.id === 2 ? { ...t, hecha: true } : t))); // modificar
 ```
 
-### 2.2.7 Elevar el estado (*lifting state up*)
-
-Cuando varios componentes necesitan el mismo dato, el estado no se guarda en ninguno de ellos, sino en su padre, que se lo pasa a los hijos por props. Eso es elevar el estado.
-
-En el ejemplo, el texto de búsqueda lo usan el buscador y la lista, así que el estado está en `App`.
-
-```jsx
-import { useState } from "react";
-
-function Buscador({ texto, onCambiarTexto }) {
-  const cambiar = (e) => {
-    onCambiarTexto(e.target.value);
-  };
-
-  return (
-    <input
-      type="search"
-      value={texto}
-      onChange={cambiar}
-      placeholder="Buscar fruta"
-      aria-label="Buscar fruta"
-    />
-  );
-}
-
-function ListaFiltrada({ elementos, texto }) {
-  const filtrados = elementos.filter((e) => e.toLowerCase().includes(texto.toLowerCase()));
-  return (
-    <ul>
-      {filtrados.map((e) => <li key={e}>{e}</li>)}
-    </ul>
-  );
-}
-
-export default function App() {
-  const [texto, setTexto] = useState(""); // El dato vive en el padre común
-  const frutas = ["Manzana", "Pera", "Plátano", "Melocotón", "Mango"];
-
-  return (
-    <>
-      <Buscador texto={texto} onCambiarTexto={setTexto} />
-      <ListaFiltrada elementos={frutas} texto={texto} />
-    </>
-  );
-}
-```
-
-`App` le pasa al buscador el texto y la función para cambiarlo, y a la lista solo el texto. Así los dos usan siempre el mismo valor. La función que recibe el hijo para avisar al padre se llama *callback* y se explica en el apartado siguiente. Cuando hay que pasar datos a través de muchos niveles (*prop drilling*), se usa el Context API (apartado 4).
-
-### 2.2.8 Comunicación del hijo con el padre mediante callbacks
+### 2.2.7 Comunicación del hijo con el padre mediante callbacks
 
 >
 > **Vídeo recomendado**
@@ -541,7 +492,7 @@ export default function App() {
 >
 > [React - comunicación de hijo a padre mediante props (YouTube)](https://www.youtube.com/watch?v=A2hRoqV3z84)
 
-Un hijo no puede cambiar el estado de su padre. Para hacerlo, el padre le pasa por props una función (un *callback*) y el hijo la llama cuando pasa algo. Es lo que hacía `Buscador` con `onCambiarTexto` en el apartado anterior.
+Un hijo no puede cambiar el estado de su padre. Para hacerlo, el padre le pasa por props una función (un *callback*) y el hijo la llama cuando pasa algo.
 
 ![Las props descienden de App a TareaItem y el callback onEliminar comunica el evento de vuelta al padre](./assets/img/ud4-callbacks.svg)
 
@@ -589,6 +540,62 @@ export default function App() {
 Al pulsar «Eliminar», `TareaItem` llama a `onEliminar(tarea.id)`, que en realidad es `handleEliminar` de `App`, y es `App` quien borra la tarea de su estado.
 
 En resumen: los datos bajan por props y los avisos suben por callbacks. Por convenio, la prop se llama `on` + acción (`onEliminar`) y la función del padre, `handle` + acción (`handleEliminar`).
+
+### 2.2.8 Elevar el estado (*lifting state up*)
+
+>
+> **Vídeo recomendado**
+>
+> [![React - State Up - Cómo elevar el estado de un componente para compartir información entre hermanos](https://img.youtube.com/vi/tLOeGTJudd4/hqdefault.jpg)](https://www.youtube.com/watch?v=tLOeGTJudd4)
+>
+> [React - State Up - Cómo elevar el estado de un componente para compartir información entre hermanos (YouTube)](https://www.youtube.com/watch?v=tLOeGTJudd4)
+
+Cuando varios componentes necesitan el mismo dato, el estado no se guarda en ninguno de ellos, sino en su padre, que se lo pasa a los hijos por props. Eso es elevar el estado.
+
+En el ejemplo, el texto de búsqueda lo usan el buscador y la lista, así que el estado está en `App`.
+
+```jsx
+import { useState } from "react";
+
+function Buscador({ texto, onCambiarTexto }) {
+  const cambiar = (e) => {
+    onCambiarTexto(e.target.value);
+  };
+
+  return (
+    <input
+      type="search"
+      value={texto}
+      onChange={cambiar}
+      placeholder="Buscar fruta"
+      aria-label="Buscar fruta"
+    />
+  );
+}
+
+function ListaFiltrada({ elementos, texto }) {
+  const filtrados = elementos.filter((e) => e.toLowerCase().includes(texto.toLowerCase()));
+  return (
+    <ul>
+      {filtrados.map((e) => <li key={e}>{e}</li>)}
+    </ul>
+  );
+}
+
+export default function App() {
+  const [texto, setTexto] = useState(""); // El dato vive en el padre común
+  const frutas = ["Manzana", "Pera", "Plátano", "Melocotón", "Mango"];
+
+  return (
+    <>
+      <Buscador texto={texto} onCambiarTexto={setTexto} />
+      <ListaFiltrada elementos={frutas} texto={texto} />
+    </>
+  );
+}
+```
+
+`App` le pasa al buscador el texto y la función para cambiarlo, y a la lista solo el texto. Así los dos usan siempre el mismo valor. `onCambiarTexto` es un *callback*, como los del apartado anterior. Cuando hay que pasar datos a través de muchos niveles (*prop drilling*), se usa el Context API (apartado 4).
 
 ## 2.3 `useEffect`: efectos secundarios
 
@@ -1580,7 +1587,7 @@ const handleSubmit = async (e) => {
 
 ## 4.1 El problema: *prop drilling*
 
-En el apartado 2.2.7 vimos que, cuando varios componentes comparten datos, el estado se **eleva** al ancestro común y se pasa hacia abajo por props. Cuando el árbol es profundo, muchos componentes intermedios reciben props que no usan, solo para pasarlas a sus hijos. Es el ***prop drilling*** (perforación de props):
+En el apartado 2.2.8 vimos que, cuando varios componentes comparten datos, el estado se **eleva** al ancestro común y se pasa hacia abajo por props. Cuando el árbol es profundo, muchos componentes intermedios reciben props que no usan, solo para pasarlas a sus hijos. Es el ***prop drilling*** (perforación de props):
 
 ![Prop drilling: Layout, Header y Menu reciben usuario y tema solo para pasarlos; únicamente Avatar los usa](./assets/img/ud5-prop-drilling.svg)
 
