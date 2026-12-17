@@ -4012,7 +4012,7 @@ Las prácticas siguen el orden de los apartados teóricos. Cada una indica entre
 
 Crea el proyecto `ud5-practica-1-estado`.
 
-Los ejercicios 1 a 7 trabajan `useState` (apartados 2.1 a 2.2.5). Declara siempre las funciones de los eventos antes del `return` y pásalas por nombre (`onClick={sumar}`).
+Los ejercicios 1 a 7 trabajan `useState` (apartados 2.1 a 2.2.5) y los ejercicios 9 a 13, los callbacks y elevar el estado (apartados 2.2.7 y 2.2.8). Declara siempre las funciones de los eventos antes del `return` y pásalas por nombre (`onClick={sumar}`).
 
 **1. ¿Por qué no se actualiza?**
 
@@ -4125,12 +4125,42 @@ Crea un componente `Contador` con los botones `+1`, `-1`, `+5` y «Reiniciar».
 - **c.** Muestra el número en rojo si es mayor que 15 (con una clase CSS, no con `style`).
 - **d.** Renderiza tres contadores independientes en `App` y comprueba que cada uno tiene su estado.
 
-**9. Selector de tema**
+**9. Botón que avisa al padre**
+
+- **a.** Crea un componente `Boton` que reciba por props un texto y una función `onPulsar`, y la llame al hacer clic.
+- **b.** En `App`, guarda en un estado cuántas veces se ha pulsado y muestra «Has pulsado X veces».
+- **c.** Usa el mismo `Boton` dos veces en `App`: uno que sume 1 y otro que reste 1 al mismo contador.
+
+**10. Lista de nombres**
+
+- **a.** En `App`, guarda en un estado un array con cuatro nombres.
+- **b.** Crea un componente `Nombre` que muestre un nombre y un botón «Eliminar».
+- **c.** Al pulsar «Eliminar», `Nombre` llama a `onEliminar` y es `App` quien quita ese nombre del array.
+
+**11. Selector de color**
+
+- **a.** Crea un componente `SelectorColor` con tres botones: «Rojo», «Verde» y «Azul». Al pulsar uno, llama a `onElegir` con el color.
+- **b.** Crea un componente `Cuadro` que reciba un color por props y muestre un cuadrado de ese color.
+- **c.** El color elegido se guarda en `App`, que se lo pasa a `Cuadro`.
+
+**12. Saludo**
+
+- **a.** Crea un componente `CampoNombre` con un `<input>` y un componente `Saludo` que muestre «Hola, nombre».
+- **b.** El nombre se guarda en `App`: `CampoNombre` recibe el valor y la función para cambiarlo, y `Saludo` solo el valor.
+- **c.** Si el nombre está vacío, `Saludo` muestra «Escribe tu nombre».
+
+**13. Pestañas**
+
+- **a.** Crea un componente `Pestanas` con tres botones («Inicio», «Perfil» y «Ajustes») y un componente `Contenido` que muestre un texto distinto según la pestaña.
+- **b.** La pestaña activa se guarda en `App`, que se la pasa a los dos componentes.
+- **c.** En `Pestanas`, el botón de la pestaña activa se muestra resaltado con una clase CSS.
+
+**14. Selector de tema**
 
 - **a.** Reutiliza las variables CSS de la práctica de estilos de la UD4 y crea un hook `useTema` que guarde el tema en `localStorage` y lo aplique a `<html>` con un efecto.
 - **b.** Añade un botón en el `Header` para alternar el tema. Al recargar, debe mantenerse.
 
-**10. Carrito de la compra**
+**15. Carrito de la compra**
 
 Crea una tienda con un catálogo fijo de al menos 6 productos (`id`, `nombre`, `precio`, `imagen`).
 
@@ -4142,7 +4172,7 @@ Crea una tienda con un catálogo fijo de al menos 6 productos (`id`, `nombre`, `
 - **f.** Persiste el carrito con el hook `useLocalStorage`.
 - **g.** Ningún array ni objeto del estado debe mutarse. Revisa tu código buscando `push`, `splice` o asignaciones directas.
 
-**11. Temporizador**
+**16. Temporizador**
 
 - **a.** Crea un componente `Temporizador` con «Iniciar», «Pausar» y «Reiniciar» que muestre minutos y segundos.
 - **b.** Usa `useEffect` con su función de limpieza. Comprueba que al ocultar el componente no quedan temporizadores activos (añade un `console.log` en la limpieza).
