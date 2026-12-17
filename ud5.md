@@ -338,7 +338,7 @@ function App() {
 }
 ```
 
-Pulsar «Sumar» en el primero no cambia el segundo. Si se quiere que dos componentes compartan el mismo dato, el estado se debe guardar en su componente padre (apartado 2.2.8).
+Pulsar «Sumar» en el primero no cambia el segundo. Si se quiere que dos componentes compartan el mismo dato, el estado se debe guardar en su componente padre (apartado 2.2.7).
 
 ### 2.2.4 Cambiar lo que se ve según el estado
 
@@ -454,129 +454,85 @@ Recomendación: si el nuevo estado se calcula a partir del anterior (sumar, alte
 
 ### 2.2.6 Estado con objetos y arrays: inmutabilidad
 
-React detecta los cambios comparando la referencia del estado anterior con la del nuevo. Si modificas (mutas) un objeto o un array existente, la referencia es la misma y React no vuelve a renderizar. Siempre hay que crear un objeto o array nuevo, normalmente con el operador spread.
-
-**Objetos:**
+React solo vuelve a renderizar si el estado es un objeto o array nuevo. Si se modifica (muta) el existente, React no detecta el cambio. Por eso se crea siempre una copia, normalmente con el operador spread (`...`).
 
 ```jsx
 const [usuario, setUsuario] = useState({ nombre: "Ana", edad: 30 });
 
-// MAL: muta el objeto, React no se entera
+// MAL: muta el objeto
 usuario.edad = 31;
 setUsuario(usuario);
 
-// BIEN: crea un objeto nuevo copiando el anterior
+// BIEN: objeto nuevo con todas las propiedades y la edad cambiada
 setUsuario({ ...usuario, edad: 31 });
-// o con función actualizadora
-setUsuario((prev) => ({ ...prev, edad: prev.edad + 1 }));
 ```
 
-`{ ...usuario, edad: 31 }` crea un objeto nuevo, copia en él todas las propiedades de `usuario` y después sobrescribe `edad`. El orden importa: si se escribiera `{ edad: 31, ...usuario }`, la copia de `usuario` volvería a poner la edad antigua.
+Con arrays se usan métodos que devuelven un array nuevo en lugar de `push`, `splice` o `arr[i] = x`:
 
-Si el objeto tiene otros objetos dentro, hay que copiar cada nivel que se modifica:
+| Operación | Sin mutar |
+| --- | --- |
+| Añadir | `[...arr, nuevo]` |
+| Eliminar | `arr.filter((x) => x.id !== id)` |
+| Modificar | `arr.map((x) => (x.id === id ? { ...x, hecha: true } : x))` |
 
 ```jsx
-const [usuario, setUsuario] = useState({
-  nombre: "Ana",
-  direccion: { ciudad: "Sevilla", cp: "41001" },
-});
+const [tareas, setTareas] = useState([{ id: 1, texto: "Estudiar", hecha: false }]);
 
-// Cambiar la ciudad: se copia usuario y también direccion
-setUsuario((prev) => ({
-  ...prev,
-  direccion: { ...prev.direccion, ciudad: "Málaga" },
-}));
+setTareas((prev) => [...prev, { id: 2, texto: "Repasar", hecha: false }]); // añadir
+setTareas((prev) => prev.filter((t) => t.id !== 1)); // eliminar
+setTareas((prev) => prev.map((t) => (t.id === 2 ? { ...t, hecha: true } : t))); // modificar
 ```
 
-Si solo se copiara el primer nivel (`{ ...prev }`) y se modificara `prev.direccion.ciudad`, se estaría cambiando el objeto `direccion` original, que es el mismo en el estado anterior y en el nuevo.
+### 2.2.7 Elevar el estado (*lifting state up*)
 
-**Arrays.** Operaciones habituales sin mutar:
+Cuando varios componentes necesitan el mismo dato, el estado no se guarda en ninguno de ellos, sino en su padre, que se lo pasa a los hijos por props. Eso es elevar el estado.
 
-| Operación | Muta (evitar) | Crea un array nuevo |
-| --- | --- | --- |
-| Añadir | `push`, `unshift` | `[...arr, nuevo]`, `[nuevo, ...arr]` |
-| Eliminar | `splice`, `pop`, `shift` | `arr.filter(x => x.id !== id)` |
-| Modificar | `arr[i] = x` | `arr.map(x => x.id === id ? { ...x, hecho: true } : x)` |
-| Ordenar | `sort`, `reverse` | `arr.toSorted(...)`, `[...arr].sort(...)` |
-| Insertar en una posición | `splice(i, 0, nuevo)` | `[...arr.slice(0, i), nuevo, ...arr.slice(i)]` |
-
-Ejemplos con un array de tareas:
-
-```jsx
-const [tareas, setTareas] = useState([
-  { id: 1, texto: "Estudiar", hecha: false },
-  { id: 2, texto: "Hacer la práctica", hecha: false },
-]);
-
-// Añadir al final
-setTareas((prev) => [...prev, { id: 3, texto: "Repasar", hecha: false }]);
-
-// Eliminar la tarea con id 1
-setTareas((prev) => prev.filter((t) => t.id !== 1));
-
-// Marcar como hecha la tarea con id 2 (el resto se deja igual)
-setTareas((prev) => prev.map((t) => (t.id === 2 ? { ...t, hecha: true } : t)));
-
-// Ordenar por texto
-setTareas((prev) => prev.toSorted((a, b) => a.texto.localeCompare(b.texto)));
-```
-
-`filter`, `map` y `toSorted` no modifican el array original: devuelven uno nuevo, que es justo lo que necesita React.
-
-Ejemplo completo: una lista de la compra en la que se pueden añadir, marcar y eliminar productos.
+En el ejemplo, el texto de búsqueda lo usan el buscador y la lista, así que el estado está en `App`.
 
 ```jsx
 import { useState } from "react";
 
-function ListaCompra() {
-  const [productos, setProductos] = useState([
-    { id: 1, nombre: "Leche", comprado: false },
-  ]);
-  const [texto, setTexto] = useState("");
-
-  const añadir = () => {
-    if (texto.trim() === "") return;
-    setProductos((prev) => [...prev, { id: crypto.randomUUID(), nombre: texto.trim(), comprado: false }]);
-    setTexto("");
-  };
-
-  const alternar = (id) => {
-    setProductos((prev) =>
-      prev.map((p) => (p.id === id ? { ...p, comprado: !p.comprado } : p))
-    );
-  };
-
-  const eliminar = (id) => {
-    setProductos((prev) => prev.filter((p) => p.id !== id));
-  };
-
-  const cambiarTexto = (e) => {
-    setTexto(e.target.value);
+function Buscador({ texto, onCambiarTexto }) {
+  const cambiar = (e) => {
+    onCambiarTexto(e.target.value);
   };
 
   return (
-    <section>
-      <input value={texto} onChange={cambiarTexto} aria-label="Producto" />
-      <button onClick={añadir}>Añadir</button>
-      <ul>
-        {productos.map((p) => (
-          <li key={p.id}>
-            <label>
-              <input type="checkbox" checked={p.comprado} onChange={() => alternar(p.id)} />
-              <span style={{ textDecoration: p.comprado ? "line-through" : "none" }}>{p.nombre}</span>
-            </label>
-            <button onClick={() => eliminar(p.id)}>Eliminar</button>
-          </li>
-        ))}
-      </ul>
-    </section>
+    <input
+      type="search"
+      value={texto}
+      onChange={cambiar}
+      placeholder="Buscar fruta"
+      aria-label="Buscar fruta"
+    />
+  );
+}
+
+function ListaFiltrada({ elementos, texto }) {
+  const filtrados = elementos.filter((e) => e.toLowerCase().includes(texto.toLowerCase()));
+  return (
+    <ul>
+      {filtrados.map((e) => <li key={e}>{e}</li>)}
+    </ul>
+  );
+}
+
+export default function App() {
+  const [texto, setTexto] = useState(""); // El dato vive en el padre común
+  const frutas = ["Manzana", "Pera", "Plátano", "Melocotón", "Mango"];
+
+  return (
+    <>
+      <Buscador texto={texto} onCambiarTexto={setTexto} />
+      <ListaFiltrada elementos={frutas} texto={texto} />
+    </>
   );
 }
 ```
 
-En la lista, el checkbox y el botón «Eliminar» necesitan saber a qué producto pertenecen. Por eso no se puede escribir `onClick={eliminar}`: React le pasaría el evento, no el `id`. En este caso, el `onClick` recibe una función flecha mínima, `() => eliminar(p.id)`, que solo se encarga de llamar a la función declarada arriba con el `id` del producto. La lógica sigue estando en `eliminar`, fuera del JSX.
+`App` le pasa al buscador el texto y la función para cambiarlo, y a la lista solo el texto. Así los dos usan siempre el mismo valor. La función que recibe el hijo para avisar al padre se llama *callback* y se explica en el apartado siguiente. Cuando hay que pasar datos a través de muchos niveles (*prop drilling*), se usa el Context API (apartado 4).
 
-### 2.2.7 Comunicación del hijo con el padre mediante callbacks
+### 2.2.8 Comunicación del hijo con el padre mediante callbacks
 
 >
 > **Vídeo recomendado**
@@ -585,7 +541,7 @@ En la lista, el checkbox y el botón «Eliminar» necesitan saber a qué product
 >
 > [React - comunicación de hijo a padre mediante props (YouTube)](https://www.youtube.com/watch?v=A2hRoqV3z84)
 
-Las props viajan del padre al hijo, pero un hijo no puede cambiar los datos de su padre. Entonces, ¿cómo le dice una tarea a la lista «han pulsado Eliminar en mí»?
+En el apartado anterior, `Buscador` cambiaba el estado de `App` llamando a una función que recibía por props. Las props viajan del padre al hijo, pero un hijo no puede cambiar los datos de su padre. Entonces, ¿cómo le dice una tarea a la lista «han pulsado Eliminar en mí»?
 
 La solución es que el padre le pase al hijo una función como prop, lo que se llama un *callback* (en la UD4, apartado 4.2.6, viste que las funciones se pueden pasar como props). El hijo no sabe qué hace esa función: solo la llama cuando ocurre el evento, como quien pulsa un timbre. Es el padre quien decide qué pasa al sonar.
 
@@ -637,55 +593,6 @@ Al pulsar «Eliminar», `TareaItem` llama a `onEliminar` con el `id` de su tarea
 Fíjate en que `ListaTareas` no usa el callback: solo lo recibe y se lo pasa a cada `TareaItem`. Y en que el hijo nunca modifica las props: quien cambia los datos es siempre el componente que los guarda en su estado.
 
 La idea clave es: los datos bajan por props y los avisos suben por callbacks. Este patrón es la base de toda la interactividad en React. Por convenio, las props que reciben callbacks se llaman `on` + acción (`onEliminar`, `onCambiar`) y las funciones que los atienden, `handle` + acción (`handleEliminar`).
-
-### 2.2.8 Elevar el estado (*lifting state up*)
-
-En el apartado anterior viste que un hijo avisa a su padre llamando a una función que recibe por props. Ahora que el padre puede guardar datos en el estado, ese aviso sirve para algo más: compartir un dato entre componentes hermanos.
-
-Por ejemplo, un buscador y la lista que filtra. Los hermanos no se hablan directamente, así que el dato se sube («se eleva») a su padre común. El padre lo guarda en su estado y se lo da a los dos: al buscador junto con la función para cambiarlo, y a la lista para que filtre.
-
-```jsx
-import { useState } from "react";
-
-function Buscador({ texto, onCambiarTexto }) {
-  const cambiar = (e) => {
-    onCambiarTexto(e.target.value);
-  };
-
-  return (
-    <input
-      type="search"
-      value={texto}
-      onChange={cambiar}
-      placeholder="Buscar fruta"
-      aria-label="Buscar fruta"
-    />
-  );
-}
-
-function ListaFiltrada({ elementos, texto }) {
-  const filtrados = elementos.filter((e) => e.toLowerCase().includes(texto.toLowerCase()));
-  return (
-    <ul>
-      {filtrados.map((e) => <li key={e}>{e}</li>)}
-    </ul>
-  );
-}
-
-export default function App() {
-  const [texto, setTexto] = useState(""); // El dato vive en el padre común
-  const frutas = ["Manzana", "Pera", "Plátano", "Melocotón", "Mango"];
-
-  return (
-    <>
-      <Buscador texto={texto} onCambiarTexto={setTexto} />
-      <ListaFiltrada elementos={frutas} texto={texto} />
-    </>
-  );
-}
-```
-
-Al escribir, `Buscador` avisa a `App` con el callback, `App` guarda el nuevo texto en su estado y se lo pasa a `ListaFiltrada`, que se vuelve a dibujar filtrada. Cuando hay que pasar datos a través de muchos niveles (*prop drilling*), se usa el Context API (apartado 4).
 
 ## 2.3 `useEffect`: efectos secundarios
 
@@ -1677,7 +1584,7 @@ const handleSubmit = async (e) => {
 
 ## 4.1 El problema: *prop drilling*
 
-En el apartado 2.2.8 vimos que, cuando varios componentes comparten datos, el estado se **eleva** al ancestro común y se pasa hacia abajo por props. Cuando el árbol es profundo, muchos componentes intermedios reciben props que no usan, solo para pasarlas a sus hijos. Es el ***prop drilling*** (perforación de props):
+En el apartado 2.2.7 vimos que, cuando varios componentes comparten datos, el estado se **eleva** al ancestro común y se pasa hacia abajo por props. Cuando el árbol es profundo, muchos componentes intermedios reciben props que no usan, solo para pasarlas a sus hijos. Es el ***prop drilling*** (perforación de props):
 
 ![Prop drilling: Layout, Header y Menu reciben usuario y tema solo para pasarlos; únicamente Avatar los usa](./assets/img/ud5-prop-drilling.svg)
 
